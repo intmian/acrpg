@@ -8,6 +8,7 @@ __pycache__/
 # Runtime sessions and logs
 sessions/
 .game_observations/
+.worker-workspaces/
 *.log
 
 # Local worktrees
