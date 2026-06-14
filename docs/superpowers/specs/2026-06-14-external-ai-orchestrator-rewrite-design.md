@@ -106,7 +106,7 @@ acrpg/
     gateway.py
     orchestrator.py
     sessions.py
-    websocket.py
+    event_stream.py
   workers/
     base.py
     codex_cli.py
@@ -117,10 +117,9 @@ acrpg/
     player.py
     admin.py
 web/
-  src/
-    App.tsx
-    api.ts
-    components/
+  index.html
+  styles.css
+  app.js
 tests/
 ```
 
@@ -258,7 +257,7 @@ Worker 类型：
 - AI 状态：显示 waiting/thinking/submitted/retry/error。
 - 回放/战报：终局后展示关键事件和结果。
 
-UI 不承担规则判断；所有合法行动来自 gateway。
+第一版使用 Python 标准库 HTTP server 和静态 HTML/CSS/JS，减少重构期依赖和构建步骤。UI 不承担规则判断；所有合法行动来自 gateway。
 
 ## 错误处理
 
