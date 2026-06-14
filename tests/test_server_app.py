@@ -16,8 +16,11 @@ class ServerAppTests(unittest.TestCase):
             base = f"http://127.0.0.1:{server.port}"
             html = urlopen(base + "/", timeout=5).read().decode("utf-8")
             self.assertIn("ACRPG", html)
-            self.assertIn("data-testid=\"ai-config\"", html)
-            self.assertIn("Spectator", html)
+            self.assertIn("data-testid=\"command-center\"", html)
+            self.assertIn("data-testid=\"level-grid\"", html)
+            self.assertIn("data-testid=\"backend-mode\"", html)
+            self.assertIn("data-testid=\"observer-feed\"", html)
+            self.assertIn("Avalon Control Room", html)
 
             payload = urlopen(
                 base + "/api/smoke?seed=123&players=6&levels=1,2,3,4,5,2&model=gpt-5.5&thinking=xhigh",

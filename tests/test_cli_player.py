@@ -26,6 +26,18 @@ class CliPlayerTests(unittest.TestCase):
         self.assertIn(summary["winner"], {"blue", "red"})
         self.assertGreater(summary["event_count"], 0)
 
+    def test_texas_smoke_command_writes_summary(self):
+        root = Path(tempfile.mkdtemp())
+
+        code, out = run_cli(["smoke", "--session-root", str(root), "--game", "texas_holdem", "--players", "4", "--seed", "123"])
+
+        self.assertEqual(code, 0)
+        summary = json.loads(out)
+        self.assertEqual(summary["game"], "texas_holdem")
+        self.assertIn(summary["winner"], {"P1", "P2", "P3", "P4"})
+        self.assertGreater(summary["event_count"], 0)
+        self.assertIn("community", summary["result"])
+
     def test_player_view_command_outputs_bound_view(self):
         root = Path(tempfile.mkdtemp())
         code, out = run_cli(["smoke", "--session-root", str(root), "--seed", "123", "--stop-after-start"])

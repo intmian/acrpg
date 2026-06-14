@@ -14,11 +14,12 @@ from acrpg.server.sessions import SessionStore
 
 ROOT = Path(__file__).resolve().parents[2]
 WEB_ROOT = ROOT / "web"
+WEB_DIST = WEB_ROOT / "dist"
 
 
 class LocalAppServer:
     def __init__(self, host: str, port: int, session_root: Path):
-        handler = _handler_factory(Path(session_root), WEB_ROOT)
+        handler = _handler_factory(Path(session_root), _web_root())
         self._server = ThreadingHTTPServer((host, port), handler)
         self._thread: threading.Thread | None = None
 
@@ -58,9 +59,14 @@ def _handler_factory(session_root: Path, web_root: Path):
             parsed = urlparse(self.path)
             if parsed.path == "/api/smoke":
                 query = parse_qs(parsed.query)
+                game = query["game"][0] if query.get("game") else "avalon"
                 seed = int(query["seed"][0]) if query.get("seed") else None
                 players = int(query["players"][0]) if query.get("players") else 5
                 levels = _parse_levels(query["levels"][0]) if query.get("levels") else None
+                backend = query["backend"][0] if query.get("backend") else "mock"
+                if backend not in {"mock", "codex-cli"}:
+                    self.send_error(400, "backend must be mock or codex-cli")
+                    return
                 model = query["model"][0] if query.get("model") else None
                 thinking = query["thinking"][0] if query.get("thinking") else None
                 self._json(
@@ -71,6 +77,8 @@ def _handler_factory(session_root: Path, web_root: Path):
                         levels=levels,
                         model=model,
                         thinking=thinking,
+                        game=game,
+                        backend=backend,
                     )
                 )
                 return
@@ -127,8 +135,16 @@ def _content_type(path: Path) -> str:
         return "text/css; charset=utf-8"
     if path.suffix == ".js":
         return "application/javascript; charset=utf-8"
+    if path.suffix == ".svg":
+        return "image/svg+xml"
     return "application/octet-stream"
 
 
 def _parse_levels(raw: str) -> list[int]:
     return [int(part.strip()) for part in raw.split(",") if part.strip()]
+
+
+def _web_root() -> Path:
+    if (WEB_DIST / "index.html").exists():
+        return WEB_DIST
+    return WEB_ROOT

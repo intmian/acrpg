@@ -1,100 +1,122 @@
 # ACRPG 用户说明书
 
-ACRPG 是一个本地 Web 桌游运行器。游戏规则、身份分配、行动校验和胜负判断由 Python 引擎确定性执行；AI 或人类玩家只通过自己的玩家视角做决策。
+ACRPG 是一个本地 Web 桌游运行器。Python 引擎负责规则、发牌、身份、合法行动校验和胜负判断；AI 玩家只通过自己的玩家视角决策。管理员和观战者可以看到战况、公共发言，以及 AI 的内部想法。
 
-当前版本聚焦 Web 使用，不需要桌面端程序。
+当前版本不需要桌面端程序。
 
-## 当前可用功能
-
-### Web 控制台
-
-启动：
+## 启动 Web
 
 ```powershell
 python -m acrpg serve --host 127.0.0.1 --port 8765
 ```
 
-打开：
+浏览器打开：
 
 ```text
 http://127.0.0.1:8765
 ```
 
-Web 页面当前可以：
+Web 控制台使用 React + Ant Design 构建，可以直接运行已构建的 `web/dist`。开发前端时再使用：
 
+```powershell
+npm install
+npm run build
+```
+
+## Web 当前功能
+
+- 选择游戏：Avalon 或 Texas Hold'em。
 - 配置随机 seed。
-- 配置阿瓦隆玩家数量，支持 5 到 10 人。
-- 为每个 AI 玩家选择 Level 1 到 Level 5。
+- 配置玩家数：Avalon 支持 5 到 10 人；Texas Hold'em 支持 2 到 10 人。
+- 为每个 AI 玩家设置 Level 1 到 Level 5。
 - 一键随机生成 AI 等级。
-- 配置管理员 AI 参数：Codex 模型和思考强度。
-- 启动一局阿瓦隆 mock AI 对局。
-- 查看战况摘要，包括胜负原因、比分、任务历史和投票历史。
-- 查看 NPC 的公共发言。
-- 查看 NPC 的内部想法，供管理员和观战视角审计。
+- 选择运行模式：`Mock` 或 `Codex CLI`。
+- 配置管理员模型和思考强度：例如 `gpt-5.5`、`low`、`xhigh`。
+- 启动对局并展示终局战报。
+- 查看战况摘要、任务/投票历史或 Texas 公共牌。
+- 查看 NPC 公共发言。
+- 查看 NPC 内部想法，供管理员观战和审计。
 
-### 阿瓦隆确定性引擎
+`Mock` 模式适合快速测试和回归。`Codex CLI` 会真实启动 Codex CLI 子进程，耗时明显更长。
 
-当前已实现的游戏是阿瓦隆。
+## 命令行对局
 
-支持：
+快速 Avalon mock 对局：
+
+```powershell
+python -m acrpg smoke --game avalon --players 5 --seed 123
+```
+
+快速 Texas mock 对局：
+
+```powershell
+python -m acrpg smoke --game texas_holdem --players 4 --seed 123
+```
+
+指定 AI 等级：
+
+```powershell
+python -m acrpg smoke --game avalon --players 6 --levels 1,2,3,4,5,2 --seed 123
+```
+
+真实 Codex CLI Avalon 对局：
+
+```powershell
+python -m acrpg smoke --game avalon --players 5 --backend codex-cli --seed 124 --model gpt-5.5 --thinking low
+```
+
+真实 Codex CLI Texas 对局：
+
+```powershell
+python -m acrpg smoke --game texas_holdem --players 2 --backend codex-cli --seed 321 --model gpt-5.5 --thinking low
+```
+
+## 当前游戏能力
+
+Avalon 已支持：
 
 - 5 到 10 名玩家。
 - 自动分配角色、阵营、队长和任务人数。
 - 组队、讨论、投票、任务牌、刺杀梅林。
-- 合法行动校验。
-- 自动计算任务结果、比分和胜负。
-- 每个玩家独立私有观察，包括角色、阵营和夜晚信息。
+- 每个玩家独立私有观察。
+- 合法行动校验、比分、胜负和终局战报。
 
-### Mock AI 对局
+Texas Hold'em 当前支持：
 
-命令行可以直接运行一局 mock AI 对局：
+- 2 到 10 名玩家。
+- 洗牌、发手牌、发 5 张公共牌。
+- 玩家选择 `check` 或 `fold`。
+- 七选五牌型比较和摊牌胜者判定。
+- 观战展示公共牌、玩家手牌结果和内部想法。
 
-```powershell
-python -m acrpg smoke --seed 123
+Texas 目前是单手牌摊牌验证引擎，还不是完整无限注下注街实现。
+
+## Codex CLI 运行模式
+
+`codex-cli` 后端会为每个 AI 玩家创建独立 worker 工作目录，并通过 `codex exec` 请求结构化 JSON 决策。管理员配置会传入命令：
+
+```text
+codex exec --model <model> -c model_reasoning_effort="<thinking>"
 ```
 
-可配置玩家数量和等级：
+同一批并行动作会并发启动多个 Codex CLI 进程，例如 Avalon 的讨论、投票和任务牌阶段。
 
-```powershell
-python -m acrpg smoke --seed 123 --players 6 --levels 1,2,3,4,5,2
-```
+## 观战信息
 
-可配置管理员 AI 参数：
+观战面板会展示：
 
-```powershell
-python -m acrpg smoke --seed 123 --model gpt-5.5 --thinking xhigh
-```
-
-输出包含：
-
-- `session_id`：会话 ID。
-- `players`：玩家配置和 AI 等级。
-- `config.admin_ai`：管理员配置的模型和思考强度。
-- `winner`：胜利阵营。
-- `result`：最终战报。
-- `observer_log`：NPC 公共发言和内部想法。
-- `decision_count`：玩家决策次数。
-- `event_count`：引擎事件数量。
-
-### 观战信息
-
-当前观战不是复杂的图形化回放播放器，而是面向管理员的战况面板。
-
-可以看到：
-
-- 最终比分。
-- 每轮任务队伍和成败。
-- 每轮投票结果。
+- 胜者和终局原因。
+- 决策次数和事件数。
+- Avalon 任务历史、投票历史和比分。
+- Texas 公共牌和摊牌结果。
 - NPC 公共发言。
 - NPC 内部想法。
 
-内部想法不会进入玩家可见事件流。玩家通过 token 查询事件时，只能看到引擎事件，不会看到其他 NPC 的内心想法。
+内部想法只写入管理员观战日志，不会进入普通玩家可见事件流。
 
-### 玩家隔离网关
+## 玩家隔离命令
 
-外部 AI 或人工控制器通过玩家 token 参与游戏，不能直接读取全局 session 文件。
-
-创建一局停在初始待行动状态的游戏：
+创建一局并停在初始待行动状态：
 
 ```powershell
 python -m acrpg smoke --seed 123 --stop-after-start
@@ -136,82 +158,6 @@ python -m acrpg player submit --token <token> --request-id <request_id> --respon
 }
 ```
 
-其中：
-
-- `decision` 是提交给引擎的真实行动。
-- `message` 是公共发言。
-- `thoughts` 是管理员观战可见的内部想法，不返回给其他玩家。
-
-### Codex CLI 配置边界
-
-管理员在 Web 或 CLI 中配置的模型和思考强度会进入 Codex CLI worker 边界。
-
-当前命令构建规则：
-
-```text
-codex --model <model> -c model_reasoning_effort="<thinking>"
-```
-
-例如：
-
-```text
-codex --model gpt-5.5 -c model_reasoning_effort="xhigh"
-```
-
-Codex CLI worker 也会在初始化 prompt 中写入模型和思考强度，确保 AI 玩家知道本局管理员配置。
-
-当前真实 Codex 子进程的自动托管启动仍保留为受控边界，因为需要稳定的机器交互协议。配置链路已经打通，后续打开自动启动时会复用同一套参数。
-
-## 阿瓦隆行动格式
-
-组队：
-
-```json
-{"action": "nominate_team", "team": ["P1", "P2"]}
-```
-
-讨论：
-
-```json
-{"action": "speak"}
-```
-
-跳过讨论：
-
-```json
-{"action": "pass"}
-```
-
-投赞成票：
-
-```json
-{"action": "approve"}
-```
-
-投反对票：
-
-```json
-{"action": "reject"}
-```
-
-任务成功：
-
-```json
-{"action": "success"}
-```
-
-任务失败：
-
-```json
-{"action": "fail"}
-```
-
-刺杀梅林：
-
-```json
-{"action": "assassinate", "target": "P5"}
-```
-
 ## 会话文件
 
 每局游戏写入：
@@ -227,7 +173,7 @@ sessions/<session_id>/
 | `manifest.json` | 会话元数据、seed、玩家 token |
 | `players.json` | 玩家配置 |
 | `snapshot.json` | 引擎快照 |
-| `events.jsonl` | 玩家可见的引擎事件流 |
+| `events.jsonl` | 玩家可见事件流 |
 | `observer_log.jsonl` | 管理员观战日志，包含公共发言和内部想法 |
 | `summary.json` | 终局战报 |
 | `replay.json` | 战报、事件流和观战日志 |
@@ -236,22 +182,19 @@ sessions/<session_id>/
 
 已经完成：
 
-- Web 控制台。
-- 阿瓦隆 mock AI 对局。
-- 前端配置 AI 等级和随机等级。
-- 管理员配置 Codex 模型和思考强度。
-- 战况查看。
-- NPC 公共发言查看。
-- NPC 内部想法查看。
+- React + Ant Design Web 控制台。
+- Avalon mock 和真实 Codex CLI 对局。
+- Texas mock 和真实 Codex CLI 对局。
+- AI 等级配置和随机等级。
+- 管理员模型和思考强度配置。
+- 并行 Codex CLI worker 编排。
+- NPC 公共发言和内部想法观战。
 - 玩家 token 隔离网关。
 - 会话、快照、事件、观战日志、战报落盘。
 
 后续再做：
 
-- 真实 Codex CLI 玩家自动启动和托管。
 - AI 玩家长期记忆恢复。
-- 德州扑克可运行引擎。
+- Texas 完整下注街、筹码、盲注和加注策略。
+- 更完整的图形化回放播放器。
 - 云端房间和远程联机。
-
-桌面端不作为目标。
-

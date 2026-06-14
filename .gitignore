@@ -5,6 +5,10 @@
 __pycache__/
 *.py[cod]
 
+# Node / frontend caches
+node_modules/
+.vite/
+
 # Runtime sessions and logs
 sessions/
 .game_observations/

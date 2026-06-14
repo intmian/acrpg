@@ -47,4 +47,11 @@ class MockWorker:
                 "message": f"Target {target}.",
                 "thoughts": f"I am {role}; I will target the first legal blue candidate, {target}.",
             }
+        if action == "texas_action":
+            cards = ", ".join(view.private.get("hole_cards", []))
+            return {
+                "decision": {"action": "check"},
+                "message": "Check.",
+                "thoughts": f"My hole cards are {cards}; I will stay in for the deterministic showdown.",
+            }
         raise RuntimeError(f"mock worker cannot decide for action: {action}")

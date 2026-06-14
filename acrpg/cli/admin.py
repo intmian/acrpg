@@ -11,9 +11,7 @@ from acrpg.server.sessions import SessionStore
 from acrpg.workers.manager import WorkerManager
 
 
-def default_mock_players(count: int = 5, levels: list[int] | None = None) -> list[PlayerConfig]:
-    if count < 5 or count > 10:
-        raise ValueError("avalon supports 5-10 players")
+def default_players(count: int = 5, levels: list[int] | None = None, backend: str = "mock") -> list[PlayerConfig]:
     if levels is not None and len(levels) != count:
         raise ValueError("levels count must match player count")
     resolved = levels or [3 for _ in range(count)]
@@ -21,7 +19,7 @@ def default_mock_players(count: int = 5, levels: list[int] | None = None) -> lis
         if level < 1 or level > 5:
             raise ValueError("AI levels must be between 1 and 5")
     return [
-        PlayerConfig(id=f"P{i}", name=f"P{i}", type="mock", strategy=resolved[i - 1])
+        PlayerConfig(id=f"P{i}", name=f"P{i}", type=backend, strategy=resolved[i - 1])
         for i in range(1, count + 1)
     ]
 
@@ -40,16 +38,18 @@ def run_smoke(
     use_random_levels: bool = False,
     model: str | None = None,
     thinking: str | None = None,
+    game: str = "avalon",
+    backend: str = "mock",
 ) -> dict[str, Any]:
     store = SessionStore(session_root)
     if use_random_levels:
         levels = random_levels(player_count, seed)
-    players = default_mock_players(player_count, levels)
+    players = default_players(player_count, levels, backend=backend)
     config: dict[str, Any] = {}
     if model or thinking:
         config["admin_ai"] = {"model": model or "", "thinking": thinking or ""}
     if stop_after_start:
-        session = store.create_session("avalon", players, config, seed=seed)
+        session = store.create_session(game, players, config, seed=seed)
         pending = session.game.pending()
         return {
             "session_id": session.id,
@@ -60,5 +60,5 @@ def run_smoke(
             "pending": asdict(pending),
         }
 
-    orchestrator = Orchestrator(store, WorkerManager())
-    return orchestrator.run_to_completion("avalon", players, config, seed=seed)
+    orchestrator = Orchestrator(store, WorkerManager(model=model, thinking=thinking))
+    return orchestrator.run_to_completion(game, players, config, seed=seed)

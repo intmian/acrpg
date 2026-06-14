@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 from typing import Any
 
@@ -33,12 +34,8 @@ class Orchestrator:
                 break
 
             players_by_id = {player.id: player for player in session.players}
-            for player_id in list(pending.waiting_for):
-                player = players_by_id[player_id]
-                if player.type == "human":
-                    raise RuntimeError("run_to_completion cannot drive human players")
-                worker = self.worker_manager.get_worker(player)
-                response = worker.decide(gateway, session.tokens[player_id], pending.request_id)
+            responses = self._collect_responses(session, players_by_id, pending, gateway)
+            for player_id, response in responses:
                 result = gateway.submit(
                     session.tokens[player_id],
                     pending.request_id,
@@ -58,6 +55,35 @@ class Orchestrator:
                     return summary
 
         raise RuntimeError(f"orchestrator exceeded max_steps={max_steps}")
+
+    def _collect_responses(
+        self,
+        session,
+        players_by_id: dict[str, PlayerConfig],
+        pending,
+        gateway: PlayerGateway,
+    ) -> list[tuple[str, dict[str, Any]]]:
+        player_ids = list(pending.waiting_for)
+        jobs = []
+        for player_id in player_ids:
+            player = players_by_id[player_id]
+            if player.type == "human":
+                raise RuntimeError("run_to_completion cannot drive human players")
+            worker = self.worker_manager.get_worker(player, session.tokens[player_id], session.id)
+            jobs.append((player_id, worker, session.tokens[player_id]))
+
+        if not pending.parallel or len(jobs) <= 1:
+            return [
+                (player_id, worker.decide(gateway, token, pending.request_id))
+                for player_id, worker, token in jobs
+            ]
+
+        with ThreadPoolExecutor(max_workers=len(jobs)) as executor:
+            futures = [
+                executor.submit(worker.decide, gateway, token, pending.request_id)
+                for _, worker, token in jobs
+            ]
+            return [(player_id, future.result()) for (player_id, _, _), future in zip(jobs, futures)]
 
     def _summary(
         self,
