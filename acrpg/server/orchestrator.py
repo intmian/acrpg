@@ -49,6 +49,7 @@ class Orchestrator:
                 if result.game_over:
                     last_game_over = result.game_over
                     summary = self._summary(session.id, game, players, last_game_over, decision_count)
+                    summary["event_count"] = len(self.store.read_events(session))
                     self.store.write_summary(session, summary)
                     self.store.write_replay(session, summary)
                     self.worker_manager.shutdown_all()
