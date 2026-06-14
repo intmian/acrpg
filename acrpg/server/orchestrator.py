@@ -1,0 +1,75 @@
+from __future__ import annotations
+
+from dataclasses import asdict
+from typing import Any
+
+from acrpg.core.types import PlayerConfig
+from acrpg.server.gateway import PlayerGateway
+from acrpg.server.sessions import SessionStore
+from acrpg.workers.manager import WorkerManager
+
+
+class Orchestrator:
+    def __init__(self, store: SessionStore, worker_manager: WorkerManager):
+        self.store = store
+        self.worker_manager = worker_manager
+
+    def run_to_completion(
+        self,
+        game: str,
+        players: list[PlayerConfig],
+        config: dict[str, Any],
+        seed: int | None = None,
+        max_steps: int = 300,
+    ) -> dict[str, Any]:
+        session = self.store.create_session(game=game, players=players, config=config, seed=seed)
+        gateway = PlayerGateway(self.store)
+        decision_count = 0
+        last_game_over: dict[str, Any] | None = None
+
+        for _ in range(max_steps):
+            pending = session.game.pending()
+            if not pending.waiting_for:
+                break
+
+            players_by_id = {player.id: player for player in session.players}
+            for player_id in list(pending.waiting_for):
+                player = players_by_id[player_id]
+                if player.type == "human":
+                    raise RuntimeError("run_to_completion cannot drive human players")
+                worker = self.worker_manager.get_worker(player)
+                response = worker.decide(gateway, session.tokens[player_id], pending.request_id)
+                result = gateway.submit(
+                    session.tokens[player_id],
+                    pending.request_id,
+                    response["decision"],
+                    response.get("message", ""),
+                )
+                decision_count += 1
+                if result.game_over:
+                    last_game_over = result.game_over
+                    summary = self._summary(session.id, game, players, last_game_over, decision_count)
+                    self.store.write_summary(session, summary)
+                    self.store.write_replay(session, summary)
+                    self.worker_manager.shutdown_all()
+                    return summary
+
+        raise RuntimeError(f"orchestrator exceeded max_steps={max_steps}")
+
+    def _summary(
+        self,
+        session_id: str,
+        game: str,
+        players: list[PlayerConfig],
+        game_over: dict[str, Any],
+        decision_count: int,
+    ) -> dict[str, Any]:
+        return {
+            "session_id": session_id,
+            "game": game,
+            "players": [asdict(player) for player in players],
+            "winner": game_over["winner"],
+            "result": game_over,
+            "decision_count": decision_count,
+            "event_count": 0,
+        }
