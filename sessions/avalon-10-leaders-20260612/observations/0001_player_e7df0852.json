@@ -1,0 +1,72 @@
+{
+  "type": "observation",
+  "player": "金大中",
+  "action": "nominate_team",
+  "public": {
+    "round": 1,
+    "phase": "team_building",
+    "attempt": 1,
+    "score": {
+      "blue": 0,
+      "red": 0
+    },
+    "quest_sizes": [
+      3,
+      4,
+      4,
+      5,
+      5
+    ],
+    "protected_quest": 4,
+    "reject_count": 0,
+    "max_rejects": 5,
+    "current_team": null,
+    "leader": "金大中",
+    "players": [
+      "毛泽东",
+      "邓小平",
+      "习近平",
+      "安倍晋三",
+      "岸田文雄",
+      "李承晚",
+      "朴正熙",
+      "金大中",
+      "金日成",
+      "金正日"
+    ],
+    "quest_history": [],
+    "vote_history_summary": [],
+    "chat_log": []
+  },
+  "private": {
+    "role": "莫甘娜",
+    "role_key": "morgana",
+    "side": "red",
+    "knowledge": {
+      "fellow_red": [
+        "习近平",
+        "朴正熙"
+      ],
+      "note": "奥伯伦也是红方，但你们互相不知道对方"
+    }
+  },
+  "legal": [
+    {
+      "action": "nominate_team",
+      "size": 3,
+      "players": [
+        "毛泽东",
+        "邓小平",
+        "习近平",
+        "安倍晋三",
+        "岸田文雄",
+        "李承晚",
+        "朴正熙",
+        "金大中",
+        "金日成",
+        "金正日"
+      ]
+    }
+  ],
+  "message": "你是本轮的队长，请提名 3 名玩家组成任务队伍。"
+}

@@ -1,0 +1,68 @@
+{
+  "type": "subagent_decision_request",
+  "game": "texas_holdem",
+  "player": "T1",
+  "action": "betting",
+  "retry": null,
+  "observation": {
+    "type": "observation",
+    "player": "T1",
+    "action": "betting",
+    "public": {
+      "hand_number": 1,
+      "total_hands": 1,
+      "round": "preflop",
+      "community_cards": [],
+      "pot": 15,
+      "current_bet": 10,
+      "stacks": {
+        "T1": 195,
+        "T2": 190
+      },
+      "current_bets": {
+        "T1": 5,
+        "T2": 10
+      },
+      "folded": [],
+      "all_in": [],
+      "dealer": "T2",
+      "action_history": [],
+      "eliminated": []
+    },
+    "private": {
+      "hole_cards": [
+        "4♠",
+        "5♥"
+      ],
+      "stack": 195,
+      "to_call": 5,
+      "style": {
+        "strategy": 3,
+        "chaos": 1,
+        "style": "TAG",
+        "is_human": false
+      }
+    },
+    "legal": [
+      {
+        "action": "fold"
+      },
+      {
+        "action": "call",
+        "amount": 5
+      },
+      {
+        "action": "raise",
+        "min": 10,
+        "max": 190
+      },
+      {
+        "action": "all-in",
+        "amount": 195
+      }
+    ],
+    "message": "轮到你了（翻牌前）。请行动。"
+  },
+  "response_path": "C:\\GITHUB\\acrpg\\sessions\\real-texas-2-bots-77f123630f22437c8b8ca68f78793cc6\\subagent_responses\\0001_T1.json",
+  "instructions": "Ask the same persistent bot subagent and write strict JSON shaped as {\"decision\": {...}, \"message\": \"...\"} to response_path."
+}

@@ -1,0 +1,9 @@
+{
+  "player": "T1",
+  "action": "betting",
+  "decision": {
+    "action": "call",
+    "amount": 5
+  },
+  "message": "补齐盲注，先看翻牌。"
+}

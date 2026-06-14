@@ -1,0 +1,13 @@
+{
+  "player": "AI-3",
+  "action": "nominate_team",
+  "decision": {
+    "action": "nominate_team",
+    "team": [
+      "AI-3",
+      "AI-2",
+      "AI-4"
+    ]
+  },
+  "message": "我提名 AI-3, AI-2, AI-4。"
+}

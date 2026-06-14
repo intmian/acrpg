@@ -1,0 +1,9 @@
+{
+  "player": "T2",
+  "action": "betting",
+  "decision": {
+    "action": "raise",
+    "amount": 30
+  },
+  "message": "用小对子在位置上施压，翻前加注到30。"
+}

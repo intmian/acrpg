@@ -1,0 +1,50 @@
+{
+  "张伟": {
+    "player": "张伟",
+    "prompt_path": "sessions\\avalon-8-cn-bots\\subagents\\player\\init_prompt.md",
+    "request_dir": "sessions\\avalon-8-cn-bots\\subagent_requests",
+    "response_dir": "sessions\\avalon-8-cn-bots\\subagent_responses"
+  },
+  "王芳": {
+    "player": "王芳",
+    "prompt_path": "sessions\\avalon-8-cn-bots\\subagents\\player\\init_prompt.md",
+    "request_dir": "sessions\\avalon-8-cn-bots\\subagent_requests",
+    "response_dir": "sessions\\avalon-8-cn-bots\\subagent_responses"
+  },
+  "李娜": {
+    "player": "李娜",
+    "prompt_path": "sessions\\avalon-8-cn-bots\\subagents\\player\\init_prompt.md",
+    "request_dir": "sessions\\avalon-8-cn-bots\\subagent_requests",
+    "response_dir": "sessions\\avalon-8-cn-bots\\subagent_responses"
+  },
+  "刘洋": {
+    "player": "刘洋",
+    "prompt_path": "sessions\\avalon-8-cn-bots\\subagents\\player\\init_prompt.md",
+    "request_dir": "sessions\\avalon-8-cn-bots\\subagent_requests",
+    "response_dir": "sessions\\avalon-8-cn-bots\\subagent_responses"
+  },
+  "陈杰": {
+    "player": "陈杰",
+    "prompt_path": "sessions\\avalon-8-cn-bots\\subagents\\player\\init_prompt.md",
+    "request_dir": "sessions\\avalon-8-cn-bots\\subagent_requests",
+    "response_dir": "sessions\\avalon-8-cn-bots\\subagent_responses"
+  },
+  "赵敏": {
+    "player": "赵敏",
+    "prompt_path": "sessions\\avalon-8-cn-bots\\subagents\\player\\init_prompt.md",
+    "request_dir": "sessions\\avalon-8-cn-bots\\subagent_requests",
+    "response_dir": "sessions\\avalon-8-cn-bots\\subagent_responses"
+  },
+  "周涛": {
+    "player": "周涛",
+    "prompt_path": "sessions\\avalon-8-cn-bots\\subagents\\player\\init_prompt.md",
+    "request_dir": "sessions\\avalon-8-cn-bots\\subagent_requests",
+    "response_dir": "sessions\\avalon-8-cn-bots\\subagent_responses"
+  },
+  "黄磊": {
+    "player": "黄磊",
+    "prompt_path": "sessions\\avalon-8-cn-bots\\subagents\\player\\init_prompt.md",
+    "request_dir": "sessions\\avalon-8-cn-bots\\subagent_requests",
+    "response_dir": "sessions\\avalon-8-cn-bots\\subagent_responses"
+  }
+}

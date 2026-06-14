@@ -1,0 +1,77 @@
+{
+  "type": "subagent_decision_request",
+  "game": "avalon",
+  "player": "黄磊",
+  "action": "nominate_team",
+  "retry": null,
+  "observation": {
+    "type": "observation",
+    "player": "黄磊",
+    "action": "nominate_team",
+    "public": {
+      "round": 1,
+      "phase": "team_building",
+      "attempt": 1,
+      "score": {
+        "blue": 0,
+        "red": 0
+      },
+      "quest_sizes": [
+        3,
+        4,
+        4,
+        5,
+        5
+      ],
+      "protected_quest": 4,
+      "reject_count": 0,
+      "max_rejects": 5,
+      "current_team": null,
+      "leader": "黄磊",
+      "players": [
+        "张伟",
+        "王芳",
+        "李娜",
+        "刘洋",
+        "陈杰",
+        "赵敏",
+        "周涛",
+        "黄磊"
+      ],
+      "quest_history": [],
+      "vote_history_summary": [],
+      "chat_log": []
+    },
+    "private": {
+      "role": "帕西瓦尔",
+      "role_key": "percival",
+      "side": "blue",
+      "knowledge": {
+        "merlin_or_morgana": [
+          "张伟",
+          "陈杰"
+        ],
+        "note": "这两人中一个是梅林，一个是莫甘娜，你分不清谁是谁"
+      }
+    },
+    "legal": [
+      {
+        "action": "nominate_team",
+        "size": 3,
+        "players": [
+          "张伟",
+          "王芳",
+          "李娜",
+          "刘洋",
+          "陈杰",
+          "赵敏",
+          "周涛",
+          "黄磊"
+        ]
+      }
+    ],
+    "message": "你是本轮的队长，请提名 3 名玩家组成任务队伍。"
+  },
+  "response_path": "sessions\\avalon-8-cn-bots\\subagent_responses\\0001_player.json",
+  "instructions": "Ask the same persistent bot subagent and write strict JSON shaped as {\"decision\": {...}, \"message\": \"...\"} to response_path."
+}

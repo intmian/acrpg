@@ -1,0 +1,8 @@
+{
+  "player": "AI-3",
+  "action": "quest_card",
+  "decision": {
+    "action": "fail"
+  },
+  "message": ""
+}

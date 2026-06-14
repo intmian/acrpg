@@ -1,0 +1,11 @@
+# 快照临时文件
+.snapshots/
+
+# Bridge I/O 文件
+current_task.json
+current_tasks.json
+latest_broadcast.json
+human_infos.json
+bot_decision.json
+bot_decisions.json
+engine_error.json

@@ -1,0 +1,4 @@
+interface:
+  display_name: "ACRPG Bot Player"
+  short_description: "Play one ACRPG seat from observations"
+  default_prompt: "Use acrpg-bot-player to decide your next ACRPG move from a player observation."

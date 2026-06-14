@@ -1,0 +1,37 @@
+{
+  "status": "finished",
+  "game": "texas_holdem",
+  "players": [
+    "T1",
+    "T2"
+  ],
+  "summary": {
+    "session_dir": "C:\\GITHUB\\acrpg\\sessions\\real-texas-2-bots-77f123630f22437c8b8ca68f78793cc6",
+    "game": "texas_holdem",
+    "players": [
+      "T1",
+      "T2"
+    ],
+    "winner": "T2",
+    "result": {
+      "final_ranks": [
+        {
+          "name": "T2",
+          "stack": 210
+        },
+        {
+          "name": "T1",
+          "stack": 190
+        }
+      ],
+      "total_hands": 1
+    },
+    "score": null,
+    "roles": null,
+    "quest_history": null,
+    "vote_rounds": 0,
+    "decision_count": 3,
+    "observation_count": 3,
+    "steps": 4
+  }
+}

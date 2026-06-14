@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\GITHUB\acrpg\acrpg\__main__.py", line 5, in <module>
+    main()
+  File "C:\GITHUB\acrpg\acrpg\cli.py", line 138, in main
+    summary = runner.run()
+              ^^^^^^^^^^^^
+  File "C:\GITHUB\acrpg\acrpg\runner.py", line 103, in run
+    submit_responses.append(self._decide_and_submit(game, obs))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\GITHUB\acrpg\acrpg\runner.py", line 145, in _decide_and_submit
+    self.backend.decide(self.game_name, obs, retry=retry_context)
+  File "C:\GITHUB\acrpg\acrpg\subagents.py", line 136, in decide
+    return self.read_response(request_path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\GITHUB\acrpg\acrpg\subagents.py", line 163, in read_response
+    raise TimeoutError(f"timed out waiting for subagent response: {response_path}")
+TimeoutError: timed out waiting for subagent response: sessions\avalon-10-leaders-20260612\subagent_responses\0085_player_174424f6.json

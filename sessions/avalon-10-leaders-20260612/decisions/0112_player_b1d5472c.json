@@ -1,0 +1,8 @@
+{
+  "player": "毛泽东",
+  "action": "vote_team",
+  "decision": {
+    "action": "reject"
+  },
+  "message": "反对。邓小平在R4失败队里不能自留洗白，这队又放了太多无成功样本外置位，最后一轮风险过高。"
+}

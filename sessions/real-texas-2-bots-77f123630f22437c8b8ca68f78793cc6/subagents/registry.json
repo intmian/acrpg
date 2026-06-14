@@ -1,0 +1,16 @@
+{
+  "T1": {
+    "player": "T1",
+    "player_key": "T1",
+    "prompt_path": "C:\\GITHUB\\acrpg\\sessions\\real-texas-2-bots-77f123630f22437c8b8ca68f78793cc6\\subagents\\T1\\init_prompt.md",
+    "request_dir": "C:\\GITHUB\\acrpg\\sessions\\real-texas-2-bots-77f123630f22437c8b8ca68f78793cc6\\subagent_requests",
+    "response_dir": "C:\\GITHUB\\acrpg\\sessions\\real-texas-2-bots-77f123630f22437c8b8ca68f78793cc6\\subagent_responses"
+  },
+  "T2": {
+    "player": "T2",
+    "player_key": "T2",
+    "prompt_path": "C:\\GITHUB\\acrpg\\sessions\\real-texas-2-bots-77f123630f22437c8b8ca68f78793cc6\\subagents\\T2\\init_prompt.md",
+    "request_dir": "C:\\GITHUB\\acrpg\\sessions\\real-texas-2-bots-77f123630f22437c8b8ca68f78793cc6\\subagent_requests",
+    "response_dir": "C:\\GITHUB\\acrpg\\sessions\\real-texas-2-bots-77f123630f22437c8b8ca68f78793cc6\\subagent_responses"
+  }
+}

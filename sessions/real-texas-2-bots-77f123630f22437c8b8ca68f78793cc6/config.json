@@ -1,0 +1,19 @@
+{
+  "is_human": {},
+  "strategies": {
+    "T1": 3,
+    "T2": 3
+  },
+  "chaos_values": {
+    "T1": 1,
+    "T2": 1
+  },
+  "styles": {
+    "T1": "TAG",
+    "T2": "LAG"
+  },
+  "total_hands": 1,
+  "starting_stack": 200,
+  "small_blind": 5,
+  "big_blind": 10
+}

@@ -1,0 +1,8 @@
+{
+  "player": "A1",
+  "action": "vote_team",
+  "decision": {
+    "action": "approve"
+  },
+  "message": "赞成。这个队伍延续了第一轮成功车，同时把上轮主动要求上车的A4纳入检验，逻辑上可追责。"
+}

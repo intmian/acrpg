@@ -1,0 +1,190 @@
+{
+  "summary": {
+    "session_dir": "C:\\GITHUB\\acrpg\\sessions\\real-texas-2-bots-77f123630f22437c8b8ca68f78793cc6",
+    "game": "texas_holdem",
+    "players": [
+      "T1",
+      "T2"
+    ],
+    "winner": "T2",
+    "result": {
+      "final_ranks": [
+        {
+          "name": "T2",
+          "stack": 210
+        },
+        {
+          "name": "T1",
+          "stack": 190
+        }
+      ],
+      "total_hands": 1
+    },
+    "score": null,
+    "roles": null,
+    "quest_history": null,
+    "vote_rounds": 0,
+    "decision_count": 3,
+    "observation_count": 3,
+    "steps": 4
+  },
+  "events": [
+    {
+      "seq": 1,
+      "time": "2026-06-12T18:39:14",
+      "type": "session_start",
+      "data": {
+        "game": "texas_holdem",
+        "players": [
+          "T1",
+          "T2"
+        ],
+        "seed": null
+      }
+    },
+    {
+      "seq": 2,
+      "time": "2026-06-12T18:39:14",
+      "type": "backend_initialized",
+      "data": {
+        "backend": "FileSubagentBackend",
+        "players": [
+          "T1",
+          "T2"
+        ]
+      }
+    },
+    {
+      "seq": 3,
+      "time": "2026-06-12T18:39:14",
+      "type": "broadcast",
+      "data": {
+        "type": "broadcast",
+        "level": "public",
+        "message": "第1/1手牌 — 庄位: T2 [BTN]",
+        "panels": {
+          "hand_number": 1,
+          "total_hands": 1,
+          "dealer": "T2",
+          "small_blind": 5,
+          "big_blind": 10,
+          "stacks": {
+            "T1": 195,
+            "T2": 190
+          },
+          "eliminated": []
+        }
+      }
+    },
+    {
+      "seq": 4,
+      "time": "2026-06-12T18:39:14",
+      "type": "observation",
+      "data": {
+        "player": "T1",
+        "action": "betting",
+        "path": "observations/0001_T1.json"
+      }
+    },
+    {
+      "seq": 5,
+      "time": "2026-06-12T18:40:30",
+      "type": "decision",
+      "data": {
+        "player": "T1",
+        "action": "betting",
+        "decision": {
+          "action": "call",
+          "amount": 5
+        },
+        "message": "补齐盲注，先看翻牌。",
+        "path": "decisions/0001_T1.json"
+      }
+    },
+    {
+      "seq": 6,
+      "time": "2026-06-12T18:40:30",
+      "type": "observation",
+      "data": {
+        "player": "T2",
+        "action": "betting",
+        "path": "observations/0002_T2.json"
+      }
+    },
+    {
+      "seq": 7,
+      "time": "2026-06-12T18:41:15",
+      "type": "decision",
+      "data": {
+        "player": "T2",
+        "action": "betting",
+        "decision": {
+          "action": "raise",
+          "amount": 30
+        },
+        "message": "用小对子在位置上施压，翻前加注到30。",
+        "path": "decisions/0002_T2.json"
+      }
+    },
+    {
+      "seq": 8,
+      "time": "2026-06-12T18:41:15",
+      "type": "observation",
+      "data": {
+        "player": "T1",
+        "action": "betting",
+        "path": "observations/0003_T1.json"
+      }
+    },
+    {
+      "seq": 9,
+      "time": "2026-06-12T18:41:48",
+      "type": "decision",
+      "data": {
+        "player": "T1",
+        "action": "betting",
+        "decision": {
+          "action": "fold"
+        },
+        "message": "这手牌位置和牌力都不够，放弃。",
+        "path": "decisions/0003_T1.json"
+      }
+    },
+    {
+      "seq": 10,
+      "time": "2026-06-12T18:41:48",
+      "type": "broadcast",
+      "data": {
+        "type": "broadcast",
+        "level": "public",
+        "message": "所有人弃牌！T2 赢得 50 筹码。",
+        "panels": {
+          "winner": "T2",
+          "pot": 50
+        }
+      }
+    },
+    {
+      "seq": 11,
+      "time": "2026-06-12T18:41:48",
+      "type": "game_over",
+      "data": {
+        "type": "game_over",
+        "winner": "T2",
+        "result": {
+          "final_ranks": [
+            {
+              "name": "T2",
+              "stack": 210
+            },
+            {
+              "name": "T1",
+              "stack": 190
+            }
+          ],
+          "total_hands": 1
+        }
+      }
+    }
+  ]
+}

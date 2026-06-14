@@ -1,0 +1,107 @@
+{"seq":1,"time":"2026-06-12T18:25:48","type":"session_start","data":{"game":"avalon","players":["AI-1","AI-2","AI-3","AI-4","AI-5","AI-6"],"seed":20260612}}
+{"seq":2,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-2","action":"nominate_team","path":"observations/0001_AI-2.json"}}
+{"seq":3,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-2","action":"nominate_team","decision":{"action":"nominate_team","team":["AI-2","AI-1"]},"message":"我提名 AI-2, AI-1。","path":"decisions/0001_AI-2.json"}}
+{"seq":4,"time":"2026-06-12T18:25:48","type":"broadcast","data":{"type":"broadcast","level":"public","message":"第1轮 — AI-2(队长) 提名队伍: [AI-2, AI-1]","panels":{"round":1,"attempt":1,"leader":"AI-2","team":["AI-2","AI-1"],"quest_size":2}}}
+{"seq":5,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-1","action":"discuss","path":"observations/0002_AI-1.json"}}
+{"seq":6,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-1","action":"discuss","decision":{"action":"speak"},"message":"我会观察 ['AI-2', 'AI-1'] 的投票理由和任务反馈。","path":"decisions/0002_AI-1.json"}}
+{"seq":7,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-2","action":"discuss","path":"observations/0003_AI-2.json"}}
+{"seq":8,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-2","action":"discuss","decision":{"action":"speak"},"message":"我会观察 ['AI-2', 'AI-1'] 的投票理由和任务反馈。","path":"decisions/0003_AI-2.json"}}
+{"seq":9,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-3","action":"discuss","path":"observations/0004_AI-3.json"}}
+{"seq":10,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-3","action":"discuss","decision":{"action":"speak"},"message":"我会观察 ['AI-2', 'AI-1'] 的投票理由和任务反馈。","path":"decisions/0004_AI-3.json"}}
+{"seq":11,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-4","action":"discuss","path":"observations/0005_AI-4.json"}}
+{"seq":12,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-4","action":"discuss","decision":{"action":"speak"},"message":"我会观察 ['AI-2', 'AI-1'] 的投票理由和任务反馈。","path":"decisions/0005_AI-4.json"}}
+{"seq":13,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-5","action":"discuss","path":"observations/0006_AI-5.json"}}
+{"seq":14,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-5","action":"discuss","decision":{"action":"speak"},"message":"我会观察 ['AI-2', 'AI-1'] 的投票理由和任务反馈。","path":"decisions/0006_AI-5.json"}}
+{"seq":15,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-6","action":"discuss","path":"observations/0007_AI-6.json"}}
+{"seq":16,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-6","action":"discuss","decision":{"action":"speak"},"message":"我会观察 ['AI-2', 'AI-1'] 的投票理由和任务反馈。","path":"decisions/0007_AI-6.json"}}
+{"seq":17,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-1","action":"vote_team","path":"observations/0008_AI-1.json"}}
+{"seq":18,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-1","action":"vote_team","decision":{"action":"approve"},"message":"我投 approve。","path":"decisions/0008_AI-1.json"}}
+{"seq":19,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-2","action":"vote_team","path":"observations/0009_AI-2.json"}}
+{"seq":20,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-2","action":"vote_team","decision":{"action":"approve"},"message":"我投 approve。","path":"decisions/0009_AI-2.json"}}
+{"seq":21,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-3","action":"vote_team","path":"observations/0010_AI-3.json"}}
+{"seq":22,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-3","action":"vote_team","decision":{"action":"approve"},"message":"我投 approve。","path":"decisions/0010_AI-3.json"}}
+{"seq":23,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-4","action":"vote_team","path":"observations/0011_AI-4.json"}}
+{"seq":24,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-4","action":"vote_team","decision":{"action":"approve"},"message":"我投 approve。","path":"decisions/0011_AI-4.json"}}
+{"seq":25,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-5","action":"vote_team","path":"observations/0012_AI-5.json"}}
+{"seq":26,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-5","action":"vote_team","decision":{"action":"approve"},"message":"我投 approve。","path":"decisions/0012_AI-5.json"}}
+{"seq":27,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-6","action":"vote_team","path":"observations/0013_AI-6.json"}}
+{"seq":28,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-6","action":"vote_team","decision":{"action":"reject"},"message":"我投 reject。","path":"decisions/0013_AI-6.json"}}
+{"seq":29,"time":"2026-06-12T18:25:48","type":"broadcast","data":{"type":"broadcast","level":"public","message":"投票通过 (5:1)！队伍 [AI-2, AI-1] 出发执行任务。","panels":{"vote":{"approve_count":5,"reject_count":1,"approve_players":["AI-1","AI-2","AI-3","AI-4","AI-5"],"reject_players":["AI-6"]}}}}
+{"seq":30,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-2","action":"quest_card","path":"observations/0014_AI-2.json"}}
+{"seq":31,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-2","action":"quest_card","decision":{"action":"success"},"message":"","path":"decisions/0014_AI-2.json"}}
+{"seq":32,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-1","action":"quest_card","path":"observations/0015_AI-1.json"}}
+{"seq":33,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-1","action":"quest_card","decision":{"action":"fail"},"message":"","path":"decisions/0015_AI-1.json"}}
+{"seq":34,"time":"2026-06-12T18:25:48","type":"broadcast","data":{"type":"broadcast","level":"public","message":"第1轮任务: 🔴 失败（1 张失败票）","panels":{"score":{"blue":0,"red":1},"quest_result":{"round":1,"success":false,"fail_count":1}}}}
+{"seq":35,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-3","action":"nominate_team","path":"observations/0016_AI-3.json"}}
+{"seq":36,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-3","action":"nominate_team","decision":{"action":"nominate_team","team":["AI-3","AI-2","AI-4"]},"message":"我提名 AI-3, AI-2, AI-4。","path":"decisions/0016_AI-3.json"}}
+{"seq":37,"time":"2026-06-12T18:25:48","type":"broadcast","data":{"type":"broadcast","level":"public","message":"第2轮 — AI-3(队长) 提名队伍: [AI-3, AI-2, AI-4]","panels":{"round":2,"attempt":1,"leader":"AI-3","team":["AI-3","AI-2","AI-4"],"quest_size":3}}}
+{"seq":38,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-1","action":"discuss","path":"observations/0017_AI-1.json"}}
+{"seq":39,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-1","action":"discuss","decision":{"action":"speak"},"message":"我会观察 ['AI-3', 'AI-2', 'AI-4'] 的投票理由和任务反馈。","path":"decisions/0017_AI-1.json"}}
+{"seq":40,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-2","action":"discuss","path":"observations/0018_AI-2.json"}}
+{"seq":41,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-2","action":"discuss","decision":{"action":"speak"},"message":"我会观察 ['AI-3', 'AI-2', 'AI-4'] 的投票理由和任务反馈。","path":"decisions/0018_AI-2.json"}}
+{"seq":42,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-3","action":"discuss","path":"observations/0019_AI-3.json"}}
+{"seq":43,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-3","action":"discuss","decision":{"action":"speak"},"message":"我会观察 ['AI-3', 'AI-2', 'AI-4'] 的投票理由和任务反馈。","path":"decisions/0019_AI-3.json"}}
+{"seq":44,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-4","action":"discuss","path":"observations/0020_AI-4.json"}}
+{"seq":45,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-4","action":"discuss","decision":{"action":"speak"},"message":"我会观察 ['AI-3', 'AI-2', 'AI-4'] 的投票理由和任务反馈。","path":"decisions/0020_AI-4.json"}}
+{"seq":46,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-5","action":"discuss","path":"observations/0021_AI-5.json"}}
+{"seq":47,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-5","action":"discuss","decision":{"action":"speak"},"message":"我会观察 ['AI-3', 'AI-2', 'AI-4'] 的投票理由和任务反馈。","path":"decisions/0021_AI-5.json"}}
+{"seq":48,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-6","action":"discuss","path":"observations/0022_AI-6.json"}}
+{"seq":49,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-6","action":"discuss","decision":{"action":"speak"},"message":"我会观察 ['AI-3', 'AI-2', 'AI-4'] 的投票理由和任务反馈。","path":"decisions/0022_AI-6.json"}}
+{"seq":50,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-1","action":"vote_team","path":"observations/0023_AI-1.json"}}
+{"seq":51,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-1","action":"vote_team","decision":{"action":"approve"},"message":"我投 approve。","path":"decisions/0023_AI-1.json"}}
+{"seq":52,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-2","action":"vote_team","path":"observations/0024_AI-2.json"}}
+{"seq":53,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-2","action":"vote_team","decision":{"action":"approve"},"message":"我投 approve。","path":"decisions/0024_AI-2.json"}}
+{"seq":54,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-3","action":"vote_team","path":"observations/0025_AI-3.json"}}
+{"seq":55,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-3","action":"vote_team","decision":{"action":"approve"},"message":"我投 approve。","path":"decisions/0025_AI-3.json"}}
+{"seq":56,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-4","action":"vote_team","path":"observations/0026_AI-4.json"}}
+{"seq":57,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-4","action":"vote_team","decision":{"action":"approve"},"message":"我投 approve。","path":"decisions/0026_AI-4.json"}}
+{"seq":58,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-5","action":"vote_team","path":"observations/0027_AI-5.json"}}
+{"seq":59,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-5","action":"vote_team","decision":{"action":"approve"},"message":"我投 approve。","path":"decisions/0027_AI-5.json"}}
+{"seq":60,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-6","action":"vote_team","path":"observations/0028_AI-6.json"}}
+{"seq":61,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-6","action":"vote_team","decision":{"action":"reject"},"message":"我投 reject。","path":"decisions/0028_AI-6.json"}}
+{"seq":62,"time":"2026-06-12T18:25:48","type":"broadcast","data":{"type":"broadcast","level":"public","message":"投票通过 (5:1)！队伍 [AI-3, AI-2, AI-4] 出发执行任务。","panels":{"vote":{"approve_count":5,"reject_count":1,"approve_players":["AI-1","AI-2","AI-3","AI-4","AI-5"],"reject_players":["AI-6"]}}}}
+{"seq":63,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-3","action":"quest_card","path":"observations/0029_AI-3.json"}}
+{"seq":64,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-3","action":"quest_card","decision":{"action":"fail"},"message":"","path":"decisions/0029_AI-3.json"}}
+{"seq":65,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-2","action":"quest_card","path":"observations/0030_AI-2.json"}}
+{"seq":66,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-2","action":"quest_card","decision":{"action":"success"},"message":"","path":"decisions/0030_AI-2.json"}}
+{"seq":67,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-4","action":"quest_card","path":"observations/0031_AI-4.json"}}
+{"seq":68,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-4","action":"quest_card","decision":{"action":"success"},"message":"","path":"decisions/0031_AI-4.json"}}
+{"seq":69,"time":"2026-06-12T18:25:48","type":"broadcast","data":{"type":"broadcast","level":"public","message":"第2轮任务: 🔴 失败（1 张失败票）","panels":{"score":{"blue":0,"red":2},"quest_result":{"round":2,"success":false,"fail_count":1}}}}
+{"seq":70,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-4","action":"nominate_team","path":"observations/0032_AI-4.json"}}
+{"seq":71,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-4","action":"nominate_team","decision":{"action":"nominate_team","team":["AI-4","AI-1","AI-2","AI-3"]},"message":"我提名 AI-4, AI-1, AI-2, AI-3。","path":"decisions/0032_AI-4.json"}}
+{"seq":72,"time":"2026-06-12T18:25:48","type":"broadcast","data":{"type":"broadcast","level":"public","message":"第3轮 — AI-4(队长) 提名队伍: [AI-4, AI-1, AI-2, AI-3]","panels":{"round":3,"attempt":1,"leader":"AI-4","team":["AI-4","AI-1","AI-2","AI-3"],"quest_size":4}}}
+{"seq":73,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-1","action":"discuss","path":"observations/0033_AI-1.json"}}
+{"seq":74,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-1","action":"discuss","decision":{"action":"speak"},"message":"我会观察 ['AI-4', 'AI-1', 'AI-2', 'AI-3'] 的投票理由和任务反馈。","path":"decisions/0033_AI-1.json"}}
+{"seq":75,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-2","action":"discuss","path":"observations/0034_AI-2.json"}}
+{"seq":76,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-2","action":"discuss","decision":{"action":"speak"},"message":"我会观察 ['AI-4', 'AI-1', 'AI-2', 'AI-3'] 的投票理由和任务反馈。","path":"decisions/0034_AI-2.json"}}
+{"seq":77,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-3","action":"discuss","path":"observations/0035_AI-3.json"}}
+{"seq":78,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-3","action":"discuss","decision":{"action":"speak"},"message":"我会观察 ['AI-4', 'AI-1', 'AI-2', 'AI-3'] 的投票理由和任务反馈。","path":"decisions/0035_AI-3.json"}}
+{"seq":79,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-4","action":"discuss","path":"observations/0036_AI-4.json"}}
+{"seq":80,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-4","action":"discuss","decision":{"action":"speak"},"message":"我会观察 ['AI-4', 'AI-1', 'AI-2', 'AI-3'] 的投票理由和任务反馈。","path":"decisions/0036_AI-4.json"}}
+{"seq":81,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-5","action":"discuss","path":"observations/0037_AI-5.json"}}
+{"seq":82,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-5","action":"discuss","decision":{"action":"speak"},"message":"我会观察 ['AI-4', 'AI-1', 'AI-2', 'AI-3'] 的投票理由和任务反馈。","path":"decisions/0037_AI-5.json"}}
+{"seq":83,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-6","action":"discuss","path":"observations/0038_AI-6.json"}}
+{"seq":84,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-6","action":"discuss","decision":{"action":"speak"},"message":"我会观察 ['AI-4', 'AI-1', 'AI-2', 'AI-3'] 的投票理由和任务反馈。","path":"decisions/0038_AI-6.json"}}
+{"seq":85,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-1","action":"vote_team","path":"observations/0039_AI-1.json"}}
+{"seq":86,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-1","action":"vote_team","decision":{"action":"approve"},"message":"我投 approve。","path":"decisions/0039_AI-1.json"}}
+{"seq":87,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-2","action":"vote_team","path":"observations/0040_AI-2.json"}}
+{"seq":88,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-2","action":"vote_team","decision":{"action":"approve"},"message":"我投 approve。","path":"decisions/0040_AI-2.json"}}
+{"seq":89,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-3","action":"vote_team","path":"observations/0041_AI-3.json"}}
+{"seq":90,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-3","action":"vote_team","decision":{"action":"approve"},"message":"我投 approve。","path":"decisions/0041_AI-3.json"}}
+{"seq":91,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-4","action":"vote_team","path":"observations/0042_AI-4.json"}}
+{"seq":92,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-4","action":"vote_team","decision":{"action":"approve"},"message":"我投 approve。","path":"decisions/0042_AI-4.json"}}
+{"seq":93,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-5","action":"vote_team","path":"observations/0043_AI-5.json"}}
+{"seq":94,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-5","action":"vote_team","decision":{"action":"approve"},"message":"我投 approve。","path":"decisions/0043_AI-5.json"}}
+{"seq":95,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-6","action":"vote_team","path":"observations/0044_AI-6.json"}}
+{"seq":96,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-6","action":"vote_team","decision":{"action":"reject"},"message":"我投 reject。","path":"decisions/0044_AI-6.json"}}
+{"seq":97,"time":"2026-06-12T18:25:48","type":"broadcast","data":{"type":"broadcast","level":"public","message":"投票通过 (5:1)！队伍 [AI-4, AI-1, AI-2, AI-3] 出发执行任务。","panels":{"vote":{"approve_count":5,"reject_count":1,"approve_players":["AI-1","AI-2","AI-3","AI-4","AI-5"],"reject_players":["AI-6"]}}}}
+{"seq":98,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-4","action":"quest_card","path":"observations/0045_AI-4.json"}}
+{"seq":99,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-4","action":"quest_card","decision":{"action":"success"},"message":"","path":"decisions/0045_AI-4.json"}}
+{"seq":100,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-1","action":"quest_card","path":"observations/0046_AI-1.json"}}
+{"seq":101,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-1","action":"quest_card","decision":{"action":"fail"},"message":"","path":"decisions/0046_AI-1.json"}}
+{"seq":102,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-2","action":"quest_card","path":"observations/0047_AI-2.json"}}
+{"seq":103,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-2","action":"quest_card","decision":{"action":"success"},"message":"","path":"decisions/0047_AI-2.json"}}
+{"seq":104,"time":"2026-06-12T18:25:48","type":"observation","data":{"player":"AI-3","action":"quest_card","path":"observations/0048_AI-3.json"}}
+{"seq":105,"time":"2026-06-12T18:25:48","type":"decision","data":{"player":"AI-3","action":"quest_card","decision":{"action":"fail"},"message":"","path":"decisions/0048_AI-3.json"}}
+{"seq":106,"time":"2026-06-12T18:25:48","type":"broadcast","data":{"type":"broadcast","level":"public","message":"第3轮任务: 🔴 失败（2 张失败票）","panels":{"score":{"blue":0,"red":3},"quest_result":{"round":3,"success":false,"fail_count":2}}}}
+{"seq":107,"time":"2026-06-12T18:25:48","type":"game_over","data":{"type":"game_over","winner":"red","result":{"reason":"红方完成3个任务","score":{"blue":0,"red":3},"roles":{"AI-1":"莫甘娜","AI-2":"帕西瓦尔","AI-3":"刺客","AI-4":"忠臣","AI-5":"忠臣","AI-6":"梅林"},"quest_history":[{"round":1,"team":["AI-2","AI-1"],"success":false,"fail_count":1},{"round":2,"team":["AI-3","AI-2","AI-4"],"success":false,"fail_count":1},{"round":3,"team":["AI-4","AI-1","AI-2","AI-3"],"success":false,"fail_count":2}],"vote_history":[{"round":1,"attempt":1,"team":["AI-2","AI-1"],"votes":{"AI-1":"approve","AI-2":"approve","AI-3":"approve","AI-4":"approve","AI-5":"approve","AI-6":"reject"}},{"round":2,"attempt":1,"team":["AI-3","AI-2","AI-4"],"votes":{"AI-1":"approve","AI-2":"approve","AI-3":"approve","AI-4":"approve","AI-5":"approve","AI-6":"reject"}},{"round":3,"attempt":1,"team":["AI-4","AI-1","AI-2","AI-3"],"votes":{"AI-1":"approve","AI-2":"approve","AI-3":"approve","AI-4":"approve","AI-5":"approve","AI-6":"reject"}}]}}}

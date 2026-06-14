@@ -1,0 +1,4 @@
+interface:
+  display_name: "ACRPG Admin"
+  short_description: "Run ACRPG games as Codex Admin"
+  default_prompt: "Use acrpg-admin to run or manage an ACRPG game session."

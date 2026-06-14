@@ -1,0 +1,13 @@
+{
+  "player": "A1",
+  "action": "nominate_team",
+  "decision": {
+    "action": "nominate_team",
+    "team": [
+      "A1",
+      "A2",
+      "A3"
+    ]
+  },
+  "message": "我提A1、A2、A3。现在红方2分，不能再做扩散检验。R1的A3+A1成功是目前最干净的成功记录；R2新增A4后失败，R3加入A5后也失败，所以我会同时避开A4和A5，把唯一没有进过失败任务的A2补进来。"
+}

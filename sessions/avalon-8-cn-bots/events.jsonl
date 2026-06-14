@@ -1,0 +1,3 @@
+{"seq":1,"time":"2026-06-12T18:31:35","type":"session_start","data":{"game":"avalon","players":["张伟","王芳","李娜","刘洋","陈杰","赵敏","周涛","黄磊"],"seed":20260612}}
+{"seq":2,"time":"2026-06-12T18:31:35","type":"backend_initialized","data":{"backend":"FileSubagentBackend","players":["张伟","王芳","李娜","刘洋","陈杰","赵敏","周涛","黄磊"]}}
+{"seq":3,"time":"2026-06-12T18:31:35","type":"observation","data":{"player":"黄磊","action":"nominate_team","path":"observations/0001_player.json"}}

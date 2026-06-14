@@ -1,0 +1,8 @@
+{
+  "player": "A3",
+  "action": "quest_card",
+  "decision": {
+    "action": "success"
+  },
+  "message": ""
+}

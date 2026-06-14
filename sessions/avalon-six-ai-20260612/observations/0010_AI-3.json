@@ -1,0 +1,114 @@
+{
+  "type": "observation",
+  "player": "AI-3",
+  "action": "vote_team",
+  "public": {
+    "round": 1,
+    "phase": "voting",
+    "attempt": 1,
+    "score": {
+      "blue": 0,
+      "red": 0
+    },
+    "quest_sizes": [
+      2,
+      3,
+      4,
+      3,
+      4
+    ],
+    "protected_quest": null,
+    "reject_count": 0,
+    "max_rejects": 5,
+    "current_team": [
+      "AI-2",
+      "AI-1"
+    ],
+    "leader": "AI-2",
+    "players": [
+      "AI-1",
+      "AI-2",
+      "AI-3",
+      "AI-4",
+      "AI-5",
+      "AI-6"
+    ],
+    "quest_history": [],
+    "vote_history_summary": [],
+    "chat_log": [
+      {
+        "round": 1,
+        "phase": "team_building",
+        "player": "AI-2",
+        "message": "我提名 AI-2, AI-1。"
+      },
+      {
+        "round": 1,
+        "phase": "discussion",
+        "player": "AI-1",
+        "message": "我会观察 ['AI-2', 'AI-1'] 的投票理由和任务反馈。"
+      },
+      {
+        "round": 1,
+        "phase": "discussion",
+        "player": "AI-2",
+        "message": "我会观察 ['AI-2', 'AI-1'] 的投票理由和任务反馈。"
+      },
+      {
+        "round": 1,
+        "phase": "discussion",
+        "player": "AI-3",
+        "message": "我会观察 ['AI-2', 'AI-1'] 的投票理由和任务反馈。"
+      },
+      {
+        "round": 1,
+        "phase": "discussion",
+        "player": "AI-4",
+        "message": "我会观察 ['AI-2', 'AI-1'] 的投票理由和任务反馈。"
+      },
+      {
+        "round": 1,
+        "phase": "discussion",
+        "player": "AI-5",
+        "message": "我会观察 ['AI-2', 'AI-1'] 的投票理由和任务反馈。"
+      },
+      {
+        "round": 1,
+        "phase": "discussion",
+        "player": "AI-6",
+        "message": "我会观察 ['AI-2', 'AI-1'] 的投票理由和任务反馈。"
+      },
+      {
+        "round": 1,
+        "phase": "voting",
+        "player": "AI-1",
+        "message": "我投 approve。"
+      },
+      {
+        "round": 1,
+        "phase": "voting",
+        "player": "AI-2",
+        "message": "我投 approve。"
+      }
+    ]
+  },
+  "private": {
+    "role": "刺客",
+    "role_key": "assassin",
+    "side": "red",
+    "knowledge": {
+      "fellow_red": [
+        "AI-1"
+      ]
+    }
+  },
+  "legal": [
+    {
+      "action": "approve"
+    },
+    {
+      "action": "reject"
+    }
+  ],
+  "message": "请对当前队伍 [AI-2, AI-1] 投票: approve 或 reject。"
+}

@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "C:\GITHUB\acrpg\sessions\avalon-10-leaders-20260612\resume_runner.py", line 158, in <module>
+    ResumeRunner().run()
+  File "C:\GITHUB\acrpg\sessions\avalon-10-leaders-20260612\resume_runner.py", line 153, in run
+    submit_responses.append(self.decide_and_submit(game, obs))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\GITHUB\acrpg\sessions\avalon-10-leaders-20260612\resume_runner.py", line 102, in decide_and_submit
+    bot_response = validate_bot_response(self.backend.decide(GAME, obs))
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\GITHUB\acrpg\acrpg\subagents.py", line 136, in decide
+    return self.read_response(request_path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\GITHUB\acrpg\acrpg\subagents.py", line 163, in read_response
+    raise TimeoutError(f"timed out waiting for subagent response: {response_path}")
+TimeoutError: timed out waiting for subagent response: sessions\avalon-10-leaders-20260612\subagent_responses\0125_player_12560155.json
