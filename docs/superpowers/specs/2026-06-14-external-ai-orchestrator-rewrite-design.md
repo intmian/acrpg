@@ -1,4 +1,4 @@
-# ACRPG External AI Orchestrator Rewrite Design
+﻿# ACRPG External AI Orchestrator Rewrite Design
 
 日期：2026-06-14
 
@@ -303,8 +303,9 @@ Worker 类型：
 
 完成后：
 
-- `python -m pytest` 通过。
+- `python -m unittest discover -v` 通过。
 - `acrpg serve` 能启动本地服务。
 - Web UI 能创建并运行一局 Avalon mock AI 游戏到终局。
 - Gateway 权限测试证明 AI 不能读取其他玩家私有信息。
 - Codex CLI worker 至少能被 worker manager 启动并收到初始化/turn 通知；如果本机 CLI 协议限制导致自动交互不可用，系统必须保留清晰的 adapter 边界和错误提示。
+

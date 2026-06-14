@@ -1,8 +1,0 @@
-{
-  "player": "毛泽东",
-  "action": "vote_team",
-  "decision": {
-    "action": "approve"
-  },
-  "message": "同意。前三人有0失败样本，新增队长金日成也方便追责，这轮值得继续取样。"
-}

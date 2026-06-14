@@ -1,8 +1,0 @@
-{
-  "player": "AI-4",
-  "action": "vote_team",
-  "decision": {
-    "action": "approve"
-  },
-  "message": "我投 approve。"
-}

@@ -1,4 +1,4 @@
-# External AI Orchestrator Rewrite Implementation Plan
+﻿# External AI Orchestrator Rewrite Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -6,7 +6,7 @@
 
 **Architecture:** Replace the old bridge/subagent-file design with focused modules under `acrpg/core`, `acrpg/games`, `acrpg/server`, `acrpg/workers`, and `acrpg/cli`. The first executable path is Avalon with mock workers end-to-end; Codex CLI support is implemented as a managed process adapter with clear failure behavior when no machine-stable CLI is available.
 
-**Tech Stack:** Python 3.11 standard library for the server and CLI, pytest/unittest-compatible tests, JSONL session storage, static HTML/CSS/JS frontend served by the Python app.
+**Tech Stack:** Python 3.11 standard library for the server and CLI, `unittest` tests, JSONL session storage, static HTML/CSS/JS frontend served by the Python app.
 
 ---
 
@@ -79,7 +79,7 @@ def test_cli_parser_exposes_new_commands():
 
 - [ ] **Step 2: Run the test and verify it fails**
 
-Run: `python -m pytest tests/test_package_entrypoint.py -q`
+Run: `python -m unittest tests/test_package_entrypoint.py -v`
 
 Expected: fail because `acrpg.cli.main` does not exist.
 
@@ -116,7 +116,7 @@ Update `acrpg/__main__.py` to call `acrpg.cli.main.main`.
 
 - [ ] **Step 4: Run the test and verify it passes**
 
-Run: `python -m pytest tests/test_package_entrypoint.py -q`
+Run: `python -m unittest tests/test_package_entrypoint.py -v`
 
 Expected: pass.
 
@@ -166,7 +166,7 @@ def test_ids_are_prefixed_and_distinct():
 
 - [ ] **Step 2: Run the tests and verify they fail**
 
-Run: `python -m pytest tests/test_core_events.py -q`
+Run: `python -m unittest tests/test_core_events.py -v`
 
 Expected: fail because core modules do not exist.
 
@@ -176,7 +176,7 @@ Use frozen dataclasses for `Event`, `PlayerConfig`, `PendingState`, `PlayerView`
 
 - [ ] **Step 4: Run the tests and verify they pass**
 
-Run: `python -m pytest tests/test_core_events.py -q`
+Run: `python -m unittest tests/test_core_events.py -v`
 
 Expected: pass.
 
@@ -239,7 +239,7 @@ def test_avalon_snapshot_restore_preserves_pending_request():
 
 - [ ] **Step 2: Run the tests and verify they fail**
 
-Run: `python -m pytest tests/test_avalon_engine.py -q`
+Run: `python -m unittest tests/test_avalon_engine.py -v`
 
 Expected: fail because `AvalonGame` does not exist.
 
@@ -249,7 +249,7 @@ Implement the state machine for `nominate_team`, `discuss`, `vote_team`, `quest_
 
 - [ ] **Step 4: Run the engine tests**
 
-Run: `python -m pytest tests/test_avalon_engine.py -q`
+Run: `python -m unittest tests/test_avalon_engine.py -v`
 
 Expected: pass.
 
@@ -310,7 +310,7 @@ def test_gateway_rejects_wrong_token_for_submit(tmp_path):
 
 - [ ] **Step 2: Run the tests and verify they fail**
 
-Run: `python -m pytest tests/test_gateway.py -q`
+Run: `python -m unittest tests/test_gateway.py -v`
 
 Expected: fail because session and gateway modules do not exist.
 
@@ -320,7 +320,7 @@ Session store creates `manifest.json`, `players.json`, `events.jsonl`, `snapshot
 
 - [ ] **Step 4: Run gateway tests**
 
-Run: `python -m pytest tests/test_gateway.py -q`
+Run: `python -m unittest tests/test_gateway.py -v`
 
 Expected: pass.
 
@@ -362,7 +362,7 @@ def test_mock_workers_finish_avalon_session(tmp_path):
 
 - [ ] **Step 2: Run the test and verify it fails**
 
-Run: `python -m pytest tests/test_orchestrator.py -q`
+Run: `python -m unittest tests/test_orchestrator.py -v`
 
 Expected: fail because orchestrator and workers do not exist.
 
@@ -372,7 +372,7 @@ Mock worker chooses valid deterministic actions from gateway legal actions: nomi
 
 - [ ] **Step 4: Run orchestrator tests**
 
-Run: `python -m pytest tests/test_orchestrator.py -q`
+Run: `python -m unittest tests/test_orchestrator.py -v`
 
 Expected: pass.
 
@@ -414,7 +414,7 @@ def test_player_view_command_outputs_bound_view(tmp_path, capsys):
 
 - [ ] **Step 2: Run the tests and verify they fail**
 
-Run: `python -m pytest tests/test_cli_player.py -q`
+Run: `python -m unittest tests/test_cli_player.py -v`
 
 Expected: fail because commands are stubs.
 
@@ -424,7 +424,7 @@ Expected: fail because commands are stubs.
 
 - [ ] **Step 4: Run CLI tests**
 
-Run: `python -m pytest tests/test_cli_player.py -q`
+Run: `python -m unittest tests/test_cli_player.py -v`
 
 Expected: pass.
 
@@ -470,7 +470,7 @@ def test_app_server_serves_index_and_smoke_api(tmp_path):
 
 - [ ] **Step 2: Run the test and verify it fails**
 
-Run: `python -m pytest tests/test_server_app.py -q`
+Run: `python -m unittest tests/test_server_app.py -v`
 
 Expected: fail because server app does not exist.
 
@@ -484,7 +484,7 @@ The first screen is the usable game table: create/run controls, player/status pa
 
 - [ ] **Step 5: Run server tests**
 
-Run: `python -m pytest tests/test_server_app.py -q`
+Run: `python -m unittest tests/test_server_app.py -v`
 
 Expected: pass.
 
@@ -518,7 +518,7 @@ def test_codex_cli_worker_builds_isolated_workspace(tmp_path):
 
 - [ ] **Step 2: Run the test and verify it fails**
 
-Run: `python -m pytest tests/test_codex_cli_worker.py -q`
+Run: `python -m unittest tests/test_codex_cli_worker.py -v`
 
 Expected: fail because adapter does not exist.
 
@@ -528,7 +528,7 @@ Implement workspace creation, prompt generation, command construction, lifecycle
 
 - [ ] **Step 4: Run adapter tests**
 
-Run: `python -m pytest tests/test_codex_cli_worker.py -q`
+Run: `python -m unittest tests/test_codex_cli_worker.py -v`
 
 Expected: pass.
 
@@ -564,7 +564,7 @@ Ignore runtime outputs, caches, logs, and frontend build artifacts.
 
 - [ ] **Step 3: Run all tests**
 
-Run: `python -m pytest -q`
+Run: `python -m unittest discover -v`
 
 Expected: all tests pass.
 
@@ -592,3 +592,4 @@ git commit -m "chore: finalize orchestrator rewrite"
 - Spec coverage: engine protocol, gateway permissions, orchestrator flow, mock worker, Codex CLI adapter boundary, session store, UI, cleanup, and verification are covered.
 - No placeholders: the plan contains no TBD markers and every task has exact files, tests, commands, and expected results.
 - Type consistency: `PlayerConfig`, `Event`, `PendingState`, `PlayerView`, and `EngineResult` are introduced in Task 2 and used consistently later.
+
