@@ -8,8 +8,10 @@ from acrpg.workers.mock import MockWorker
 
 
 class WorkerManager:
-    def __init__(self, root: Path | None = None):
+    def __init__(self, root: Path | None = None, model: str | None = None, thinking: str | None = None):
         self.root = Path(root or ".worker-workspaces")
+        self.model = model
+        self.thinking = thinking
         self._workers: dict[str, object] = {}
 
     def get_worker(
@@ -24,7 +26,14 @@ class WorkerManager:
             if player.type == "codex-cli":
                 if token is None or session_id is None:
                     raise RuntimeError("codex-cli workers require token and session_id")
-                self._workers[player.id] = CodexCliWorker(player.id, token, session_id, self.root)
+                self._workers[player.id] = CodexCliWorker(
+                    player.id,
+                    token,
+                    session_id,
+                    self.root,
+                    model=self.model,
+                    thinking=self.thinking,
+                )
             else:
                 self._workers[player.id] = MockWorker(player.id)
         return self._workers[player.id]

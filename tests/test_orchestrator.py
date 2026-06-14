@@ -20,6 +20,10 @@ class OrchestratorTests(unittest.TestCase):
 
         self.assertIn(summary["winner"], {"blue", "red"})
         self.assertGreater(summary["decision_count"], 0)
+        self.assertIn("observer_log", summary)
+        self.assertGreater(len(summary["observer_log"]), 0)
+        self.assertIn("internal_thoughts", summary["observer_log"][0])
+        self.assertIn("public_message", summary["observer_log"][0])
         self.assertTrue((root / summary["session_id"] / "summary.json").exists())
         self.assertTrue((root / summary["session_id"] / "replay.json").exists())
 

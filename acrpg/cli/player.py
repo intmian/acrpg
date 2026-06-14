@@ -32,6 +32,11 @@ def run_player_command(args) -> Any:
             payload = json.loads(args.response_json)
         else:
             payload = json.loads(Path(args.response_file).read_text(encoding="utf-8"))
-        return gateway.submit(args.token, args.request_id, payload["decision"], payload.get("message", ""))
+        return gateway.submit(
+            args.token,
+            args.request_id,
+            payload["decision"],
+            payload.get("message", ""),
+            thoughts=payload.get("thoughts", ""),
+        )
     raise ValueError(f"unknown player command: {args.player_command}")
-

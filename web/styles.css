@@ -69,6 +69,15 @@ input {
   background: #ffffff;
 }
 
+select {
+  min-width: 82px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid #c9d0d7;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
 button {
   height: 36px;
   padding: 0 14px;
@@ -84,11 +93,22 @@ button:disabled {
   cursor: wait;
 }
 
-.table {
+.workspace {
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 360px 1fr;
   gap: 20px;
   padding: 20px 28px 28px;
+}
+
+.setup,
+.dashboard {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.dashboard {
+  grid-template-columns: minmax(240px, 320px) 1fr;
 }
 
 .panel,
@@ -98,6 +118,69 @@ button:disabled {
   border-radius: 8px;
   padding: 18px;
   min-width: 0;
+}
+
+.feed {
+  grid-column: span 1;
+}
+
+.player-list {
+  display: grid;
+  gap: 10px;
+}
+
+.player-row {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.player-row strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.player-row select {
+  width: 100%;
+}
+
+.battle-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.battle-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #edf0f2;
+  font-size: 14px;
+}
+
+.battle-line span:first-child {
+  color: #62707d;
+}
+
+.thought-item {
+  display: grid;
+  gap: 6px;
+}
+
+.thought-item strong {
+  font-size: 13px;
+}
+
+.thought-item p {
+  margin: 0;
+  color: #1b1f24;
+  line-height: 1.45;
+}
+
+.thought-item em {
+  color: #62707d;
+  font-style: normal;
 }
 
 dl {
@@ -137,13 +220,18 @@ li {
     flex-direction: column;
   }
 
-  .table {
+  .workspace,
+  .dashboard {
     grid-template-columns: 1fr;
   }
 
   input,
+  select,
   button {
     width: 100%;
   }
-}
 
+  .feed {
+    grid-column: auto;
+  }
+}

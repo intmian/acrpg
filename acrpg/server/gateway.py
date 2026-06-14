@@ -24,7 +24,14 @@ class PlayerGateway:
         session, player_id = self._resolve(token)
         return session.game.legal_actions(player_id, request_id)
 
-    def submit(self, token: str, request_id: str, decision: dict, message: str = "") -> EngineResult:
+    def submit(
+        self,
+        token: str,
+        request_id: str,
+        decision: dict,
+        message: str = "",
+        thoughts: str = "",
+    ) -> EngineResult:
         session, player_id = self._resolve(token)
         pending = session.game.pending()
         if player_id not in pending.waiting_for:
@@ -32,6 +39,18 @@ class PlayerGateway:
 
         result = session.game.submit(player_id, request_id, decision, message)
         self.store.append_events(session, result.events)
+        if message or thoughts:
+            self.store.append_observer_record(
+                session,
+                {
+                    "player": player_id,
+                    "request_id": request_id,
+                    "action": pending.action,
+                    "decision": dict(decision),
+                    "public_message": message,
+                    "internal_thoughts": thoughts,
+                },
+            )
         self.store.save_session(session)
         return result
 

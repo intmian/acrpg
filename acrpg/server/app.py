@@ -59,7 +59,20 @@ def _handler_factory(session_root: Path, web_root: Path):
             if parsed.path == "/api/smoke":
                 query = parse_qs(parsed.query)
                 seed = int(query["seed"][0]) if query.get("seed") else None
-                self._json(run_smoke(session_root, seed))
+                players = int(query["players"][0]) if query.get("players") else 5
+                levels = _parse_levels(query["levels"][0]) if query.get("levels") else None
+                model = query["model"][0] if query.get("model") else None
+                thinking = query["thinking"][0] if query.get("thinking") else None
+                self._json(
+                    run_smoke(
+                        session_root,
+                        seed,
+                        player_count=players,
+                        levels=levels,
+                        model=model,
+                        thinking=thinking,
+                    )
+                )
                 return
 
             if parsed.path.startswith("/api/sessions/") and parsed.path.endswith("/events"):
@@ -116,3 +129,6 @@ def _content_type(path: Path) -> str:
         return "application/javascript; charset=utf-8"
     return "application/octet-stream"
 
+
+def _parse_levels(raw: str) -> list[int]:
+    return [int(part.strip()) for part in raw.split(",") if part.strip()]

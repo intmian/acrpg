@@ -18,26 +18,73 @@
             Seed
             <input id="seed" type="number" value="123">
           </label>
+          <label>
+            Players
+            <select id="player-count">
+              <option value="5" selected>5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+            </select>
+          </label>
+          <button id="randomize" type="button">Random Levels</button>
           <button id="run">Run Avalon Mock Game</button>
         </div>
       </header>
 
-      <section class="table">
-        <aside class="panel">
+      <section class="workspace">
+        <aside class="setup">
+          <section class="panel" data-testid="ai-config">
+            <h2>AI Players</h2>
+            <div id="players" class="player-list"></div>
+          </section>
+
+          <section class="panel">
+            <h2>Admin AI</h2>
+            <label>
+              Model
+              <input id="model" type="text" value="gpt-5.5">
+            </label>
+            <label>
+              Thinking
+              <select id="thinking">
+                <option value="low">low</option>
+                <option value="medium">medium</option>
+                <option value="high">high</option>
+                <option value="xhigh" selected>xhigh</option>
+              </select>
+            </label>
+          </section>
+        </aside>
+
+        <section class="dashboard">
+          <section class="panel">
           <h2>Session</h2>
           <dl id="summary">
             <dt>Status</dt>
             <dd>Idle</dd>
           </dl>
-        </aside>
+          </section>
 
-        <section class="feed">
-          <h2>Public Log</h2>
-          <ol id="events"></ol>
+          <section class="panel" data-testid="battle-status">
+            <h2>Battle Status</h2>
+            <div id="battle" class="battle-grid"></div>
+          </section>
+
+          <section class="panel feed">
+            <h2>Public Speech</h2>
+            <ol id="speech"></ol>
+          </section>
+
+          <section class="panel feed" data-testid="spectator-log">
+            <h2>Spectator Thoughts</h2>
+            <ol id="thoughts"></ol>
+          </section>
         </section>
       </section>
     </main>
     <script src="/app.js"></script>
   </body>
 </html>
-

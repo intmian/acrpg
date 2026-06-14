@@ -16,10 +16,19 @@ class ServerAppTests(unittest.TestCase):
             base = f"http://127.0.0.1:{server.port}"
             html = urlopen(base + "/", timeout=5).read().decode("utf-8")
             self.assertIn("ACRPG", html)
+            self.assertIn("data-testid=\"ai-config\"", html)
+            self.assertIn("Spectator", html)
 
-            payload = urlopen(base + "/api/smoke?seed=123", timeout=10).read()
+            payload = urlopen(
+                base + "/api/smoke?seed=123&players=6&levels=1,2,3,4,5,2&model=gpt-5.5&thinking=xhigh",
+                timeout=10,
+            ).read()
             summary = json.loads(payload)
             self.assertIn(summary["winner"], {"blue", "red"})
+            self.assertEqual([player["strategy"] for player in summary["players"]], [1, 2, 3, 4, 5, 2])
+            self.assertEqual(summary["config"]["admin_ai"]["model"], "gpt-5.5")
+            self.assertEqual(summary["config"]["admin_ai"]["thinking"], "xhigh")
+            self.assertIn("observer_log", summary)
         finally:
             server.stop()
 

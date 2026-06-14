@@ -11,6 +11,8 @@ class CodexCliWorker:
         session_id: str,
         root: Path,
         command: list[str] | None = None,
+        model: str | None = None,
+        thinking: str | None = None,
     ):
         self.player_id = player_id
         self.token = token
@@ -19,13 +21,34 @@ class CodexCliWorker:
         self.workspace = self.root / player_id
         self.workspace.mkdir(parents=True, exist_ok=True)
         self.command = list(command or ["codex"])
+        self.model = model
+        self.thinking = thinking
         self.status = "created"
 
+    def build_command(self) -> list[str]:
+        command = list(self.command)
+        if self.model:
+            command.extend(["--model", self.model])
+        if self.thinking:
+            command.extend(["-c", f'model_reasoning_effort="{self.thinking}"'])
+        return command
+
     def build_initial_prompt(self) -> str:
-        return "\n".join(
+        lines = [
+            f"You are ACRPG player {self.player_id}.",
+            f"Session: {self.session_id}",
+        ]
+        if self.model or self.thinking:
+            lines.extend(
+                [
+                    "",
+                    "Admin AI configuration:",
+                    f"model: {self.model or 'default'}",
+                    f"thinking: {self.thinking or 'default'}",
+                ]
+            )
+        lines.extend(
             [
-                f"You are ACRPG player {self.player_id}.",
-                f"Session: {self.session_id}",
                 "",
                 "You may only use the player gateway commands. Do not read global session files.",
                 "",
@@ -41,9 +64,14 @@ class CodexCliWorker:
                     f"{self.token} --request-id <request_id> --response-file response.json"
                 ),
                 "",
-                'Responses must be JSON shaped as {"decision": {...}, "message": "..."} when submitted.',
+                (
+                    'Responses must be JSON shaped as {"decision": {...}, "message": "...", '
+                    '"thoughts": "..."} when submitted.'
+                ),
+                "The message is public. The thoughts field is visible only to the spectator/admin view.",
             ]
         )
+        return "\n".join(lines)
 
     def start(self) -> None:
         raise RuntimeError(
@@ -52,4 +80,3 @@ class CodexCliWorker:
 
     def stop(self) -> None:
         self.status = "stopped"
-

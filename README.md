@@ -20,6 +20,7 @@ python -m unittest discover -v
 
 ```powershell
 python -m acrpg smoke --seed 123
+python -m acrpg smoke --seed 123 --players 6 --levels 1,2,3,4,5,2 --model gpt-5.5 --thinking xhigh
 ```
 
 ## Start the Local Web UI
@@ -28,7 +29,11 @@ python -m acrpg smoke --seed 123
 python -m acrpg serve --host 127.0.0.1 --port 8765
 ```
 
-Open `http://127.0.0.1:8765`.
+Open `http://127.0.0.1:8765` to configure AI levels, randomize player levels, set admin AI model/thinking, and view battle status plus spectator thoughts.
+
+## User Manual
+
+See [docs/user_manual.md](docs/user_manual.md) for the current user-facing feature list and usage guide.
 
 ## Player Gateway
 
@@ -40,4 +45,3 @@ python -m acrpg player events --token <token> --since 0
 python -m acrpg player legal-actions --token <token> --request-id <request_id>
 python -m acrpg player submit --token <token> --request-id <request_id> --response-file response.json
 ```
-

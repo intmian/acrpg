@@ -44,12 +44,14 @@ class Orchestrator:
                     pending.request_id,
                     response["decision"],
                     response.get("message", ""),
+                    thoughts=response.get("thoughts", ""),
                 )
                 decision_count += 1
                 if result.game_over:
                     last_game_over = result.game_over
-                    summary = self._summary(session.id, game, players, last_game_over, decision_count)
+                    summary = self._summary(session.id, game, players, config, last_game_over, decision_count)
                     summary["event_count"] = len(self.store.read_events(session))
+                    summary["observer_log"] = self.store.read_observer_log(session)
                     self.store.write_summary(session, summary)
                     self.store.write_replay(session, summary)
                     self.worker_manager.shutdown_all()
@@ -62,6 +64,7 @@ class Orchestrator:
         session_id: str,
         game: str,
         players: list[PlayerConfig],
+        config: dict[str, Any],
         game_over: dict[str, Any],
         decision_count: int,
     ) -> dict[str, Any]:
@@ -69,8 +72,10 @@ class Orchestrator:
             "session_id": session_id,
             "game": game,
             "players": [asdict(player) for player in players],
+            "config": dict(config),
             "winner": game_over["winner"],
             "result": game_over,
             "decision_count": decision_count,
             "event_count": 0,
+            "observer_log": [],
         }

@@ -20,6 +20,11 @@ def build_parser() -> argparse.ArgumentParser:
     smoke.add_argument("--session-root", type=Path, default=Path("sessions"))
     smoke.add_argument("--seed", type=int)
     smoke.add_argument("--stop-after-start", action="store_true")
+    smoke.add_argument("--players", type=int, default=5)
+    smoke.add_argument("--levels", help="Comma-separated AI levels, one per player")
+    smoke.add_argument("--random-levels", action="store_true")
+    smoke.add_argument("--model")
+    smoke.add_argument("--thinking")
 
     player = sub.add_parser("player", help="Interact through a player token")
     player_sub = player.add_subparsers(dest="player_command", required=True)
@@ -47,7 +52,17 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.command == "smoke":
-        payload = run_smoke(args.session_root, args.seed, stop_after_start=args.stop_after_start)
+        levels = _parse_levels(args.levels) if args.levels else None
+        payload = run_smoke(
+            args.session_root,
+            args.seed,
+            stop_after_start=args.stop_after_start,
+            player_count=args.players,
+            levels=levels,
+            use_random_levels=args.random_levels,
+            model=args.model,
+            thinking=args.thinking,
+        )
         print(json.dumps(jsonable(payload), ensure_ascii=False, indent=2))
         return 0
     if args.command == "player":
@@ -65,3 +80,7 @@ def main(argv: list[str] | None = None) -> int:
 def _add_player_common(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--session-root", type=Path, default=Path("sessions"))
     parser.add_argument("--token", required=True)
+
+
+def _parse_levels(raw: str) -> list[int]:
+    return [int(part.strip()) for part in raw.split(",") if part.strip()]

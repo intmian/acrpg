@@ -116,13 +116,29 @@ class SessionStore:
     def read_events(self, session: GameSession) -> list[Event]:
         return read_events(session.path / "events.jsonl")
 
+    def append_observer_record(self, session: GameSession, record: dict[str, Any]) -> None:
+        records = self.read_observer_log(session)
+        payload = {"seq": len(records) + 1, **record}
+        with (session.path / "observer_log.jsonl").open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(payload, ensure_ascii=False) + "\n")
+
+    def read_observer_log(self, session: GameSession) -> list[dict[str, Any]]:
+        path = session.path / "observer_log.jsonl"
+        if not path.exists():
+            return []
+        return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
     def write_summary(self, session: GameSession, summary: dict[str, Any]) -> None:
         self._write_json(session.path / "summary.json", summary)
 
     def write_replay(self, session: GameSession, summary: dict[str, Any]) -> None:
         self._write_json(
             session.path / "replay.json",
-            {"summary": summary, "events": [asdict(event) for event in self.read_events(session)]},
+            {
+                "summary": summary,
+                "events": [asdict(event) for event in self.read_events(session)],
+                "observer_log": self.read_observer_log(session),
+            },
         )
 
     def _new_game(self, game: str, seed: int | None) -> AvalonGame:
@@ -143,4 +159,3 @@ class SessionStore:
     @staticmethod
     def _read_json(path: Path) -> Any:
         return json.loads(path.read_text(encoding="utf-8"))
-

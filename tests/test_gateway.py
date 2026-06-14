@@ -63,11 +63,16 @@ class GatewayTests(unittest.TestCase):
             pending.request_id,
             {"action": "nominate_team", "team": ["P1", "P2"]},
             "team proposed",
+            thoughts="I am testing a private observer thought.",
         )
 
         self.assertEqual(result.pending.action, "discuss")
         self.assertTrue((session.path / "events.jsonl").exists())
         self.assertTrue((session.path / "snapshot.json").exists())
+        observer_log = store.read_observer_log(session)
+        self.assertEqual(observer_log[0]["internal_thoughts"], "I am testing a private observer thought.")
+        visible_events = gateway.events(session.tokens["P1"])
+        self.assertNotIn("testing a private observer thought", str(visible_events))
 
 
 if __name__ == "__main__":
