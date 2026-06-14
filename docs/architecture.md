@@ -36,6 +36,7 @@ ACRPG keeps deterministic game truth separate from AI orchestration and UI prese
 `acrpg/workers` owns worker lifecycle and dispatch:
 
 - `CodexCliWorker` adapts a player/session to the generic `CodexBotRuntime`
+- `CodexCliWorker` maintains per-player workspace continuity files: `identity.md`, `memory.md`, `affect.json`, and `relations.json`
 - `MockWorker` is an internal script AI adapter and delegates decisions to the active game module
 - `WorkerManager` selects the adapter and injects module prompt/script policies
 
@@ -67,6 +68,7 @@ Generic bot concerns belong in `acrpg/core/bot.py`:
 
 - how to call `codex exec`
 - how to pass model and reasoning effort
+- how to pass generic workspace and turn metadata into prompt builders
 - how to require a structured response
 - how to parse the output
 - how to report missing `codex` or failed execution
@@ -77,9 +79,12 @@ Module-specific bot concerns belong in `acrpg/games/<game>/bot.py`:
 - how to phrase module constraints
 - how to translate public persona/theme fields into game-appropriate behavior
 - how to include the current `PlayerView`
+- how to shape first-turn versus follow-up prompts for that game
 - how the internal script AI makes deterministic test decisions
 
 Avalon-specific prompt policy includes role-concealment guidance for all blue roles, not only Merlin. Merlin hides night knowledge, Percival avoids exposing the exact Merlin/Morgana pair too early, and loyal servants reason only from public evidence.
+
+Avalon Codex prompts send the full engine observation on a player's first decision, then use shorter follow-up prompts with the current request, compact public snapshot, private state, and recent public updates. Per-player workspace files provide continuity for memory, table relationships, and affect so follow-up prompts do not need to repeat all static instructions every turn.
 
 ## User-Facing AI Model
 

@@ -22,6 +22,12 @@ class BotContext:
     session_id: str
     model: str | None = None
     thinking: str | None = None
+    workspace: str | None = None
+    identity_file: str | None = None
+    memory_file: str | None = None
+    affect_file: str | None = None
+    relations_file: str | None = None
+    turn_index: int = 0
 
 
 class CodexBotRuntime:
@@ -166,6 +172,7 @@ def response_schema() -> dict[str, Any]:
             },
             "message": {"type": "string"},
             "thoughts": {"type": "string"},
+            "memory_update": {"type": "string"},
         },
     }
 
@@ -182,6 +189,7 @@ def parse_response(raw: str) -> dict[str, Any]:
         "decision": payload["decision"],
         "message": str(payload.get("message", "")),
         "thoughts": str(payload.get("thoughts", "")),
+        "memory_update": str(payload.get("memory_update", "")),
     }
 
 
