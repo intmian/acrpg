@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ACRPG</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>ACRPG</h1>
+          <p>Local deterministic board-game runner</p>
+        </div>
+        <div class="actions">
+          <label>
+            Seed
+            <input id="seed" type="number" value="123">
+          </label>
+          <button id="run">Run Avalon Mock Game</button>
+        </div>
+      </header>
+
+      <section class="table">
+        <aside class="panel">
+          <h2>Session</h2>
+          <dl id="summary">
+            <dt>Status</dt>
+            <dd>Idle</dd>
+          </dl>
+        </aside>
+
+        <section class="feed">
+          <h2>Public Log</h2>
+          <ol id="events"></ol>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
+
