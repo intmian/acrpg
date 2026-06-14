@@ -3,6 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from acrpg.core.types import PlayerConfig
+from acrpg.games.registry import get_game_module
 from acrpg.workers.codex_cli import CodexCliWorker
 from acrpg.workers.mock import MockWorker
 
@@ -12,7 +13,11 @@ class WorkerManager:
         self.root = Path(root or ".worker-workspaces")
         self.model = model
         self.thinking = thinking
+        self.game: str | None = None
         self._workers: dict[str, object] = {}
+
+    def set_game(self, game: str) -> None:
+        self.game = game
 
     def get_worker(
         self,
@@ -26,6 +31,7 @@ class WorkerManager:
             if player.type == "codex-cli":
                 if token is None or session_id is None:
                     raise RuntimeError("codex-cli workers require token and session_id")
+                module = get_game_module(self.game) if self.game else None
                 self._workers[player.id] = CodexCliWorker(
                     player.id,
                     token,
@@ -33,9 +39,15 @@ class WorkerManager:
                     self.root,
                     model=self.model,
                     thinking=self.thinking,
+                    player_config=player,
+                    prompt_builder=module.build_codex_prompt if module else None,
                 )
             else:
-                self._workers[player.id] = MockWorker(player.id)
+                module = get_game_module(self.game) if self.game else None
+                self._workers[player.id] = MockWorker(
+                    player.id,
+                    script_policy=module.script_decide if module else None,
+                )
         return self._workers[player.id]
 
     def shutdown_all(self) -> None:

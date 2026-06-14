@@ -16,7 +16,7 @@ def build_parser() -> argparse.ArgumentParser:
     serve.add_argument("--port", type=int, default=8765)
     serve.add_argument("--session-root", type=Path, default=Path("sessions"))
 
-    smoke = sub.add_parser("smoke", help="Run a deterministic mock AI game")
+    smoke = sub.add_parser("smoke", help="Run a deterministic internal script AI game")
     smoke.add_argument("--session-root", type=Path, default=Path("sessions"))
     smoke.add_argument("--game", default="avalon", choices=["avalon", "texas_holdem"])
     smoke.add_argument("--seed", type=int)
@@ -24,9 +24,17 @@ def build_parser() -> argparse.ArgumentParser:
     smoke.add_argument("--players", type=int, default=5)
     smoke.add_argument("--levels", help="Comma-separated AI levels, one per player")
     smoke.add_argument("--random-levels", action="store_true")
-    smoke.add_argument("--backend", default="mock", choices=["mock", "codex-cli"])
+    smoke.add_argument("--backend", default="script-ai", choices=["script-ai", "codex-cli"])
     smoke.add_argument("--model")
     smoke.add_argument("--thinking")
+    smoke.add_argument("--theme")
+    smoke.add_argument("--run-id")
+    smoke.add_argument("--names", help="Pipe-separated player display names")
+    smoke.add_argument("--chaos", help="Comma-separated chaos values, one per player")
+    smoke.add_argument("--styles", help="Pipe-separated player styles")
+    smoke.add_argument("--personas", help="Pipe-separated player personas")
+    smoke.add_argument("--talk", help="Comma-separated talkativeness values, one per player")
+    smoke.add_argument("--fallibility", help="Comma-separated fallibility values, one per player")
 
     player = sub.add_parser("player", help="Interact through a player token")
     player_sub = player.add_subparsers(dest="player_command", required=True)
@@ -66,6 +74,14 @@ def main(argv: list[str] | None = None) -> int:
             thinking=args.thinking,
             game=args.game,
             backend=args.backend,
+            theme=args.theme,
+            run_id=args.run_id,
+            names=_parse_text_list(args.names) if args.names else None,
+            chaos_values=_parse_levels(args.chaos) if args.chaos else None,
+            styles=_parse_text_list(args.styles) if args.styles else None,
+            personas=_parse_text_list(args.personas) if args.personas else None,
+            talkativeness=_parse_levels(args.talk) if args.talk else None,
+            fallibility=_parse_levels(args.fallibility) if args.fallibility else None,
         )
         print(json.dumps(jsonable(payload), ensure_ascii=False, indent=2))
         return 0
@@ -88,3 +104,7 @@ def _add_player_common(parser: argparse.ArgumentParser) -> None:
 
 def _parse_levels(raw: str) -> list[int]:
     return [int(part.strip()) for part in raw.split(",") if part.strip()]
+
+
+def _parse_text_list(raw: str) -> list[str]:
+    return [part.strip() for part in raw.split("|")]

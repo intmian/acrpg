@@ -15,10 +15,13 @@ class Event:
 class PlayerConfig:
     id: str
     name: str
-    type: str = "mock"
+    type: str = "script-ai"
     strategy: int = 3
     chaos: int = 1
     style: str | None = None
+    persona: str = ""
+    talkativeness: int = 3
+    fallibility: int = 2
 
 
 @dataclass(frozen=True)
@@ -49,3 +52,16 @@ class EngineResult:
     game_over: dict[str, Any] | None = None
     errors: list[str] = field(default_factory=list)
 
+
+def public_player_profile(player: PlayerConfig) -> dict[str, Any]:
+    return {
+        "id": player.id,
+        "name": player.name,
+        "type": player.type,
+        "strategy": player.strategy,
+        "chaos": player.chaos,
+        "style": player.style,
+        "persona": player.persona,
+        "talkativeness": player.talkativeness,
+        "fallibility": player.fallibility,
+    }

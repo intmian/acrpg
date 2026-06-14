@@ -9,8 +9,7 @@ from acrpg.core.events import append_event, read_events
 from acrpg.core.ids import new_session_id, new_token
 from acrpg.core.snapshots import read_snapshot, write_snapshot
 from acrpg.core.types import Event, PlayerConfig
-from acrpg.games.avalon.game import AvalonGame
-from acrpg.games.texas_holdem.game import TexasHoldemGame
+from acrpg.games.registry import create_game, restore_game
 
 
 @dataclass
@@ -142,19 +141,11 @@ class SessionStore:
             },
         )
 
-    def _new_game(self, game: str, seed: int | None) -> AvalonGame:
-        if game == "avalon":
-            return AvalonGame(seed=seed)
-        if game == "texas_holdem":
-            return TexasHoldemGame(seed=seed)
-        raise ValueError(f"unknown game: {game}")
+    def _new_game(self, game: str, seed: int | None) -> Any:
+        return create_game(game, seed)
 
     def _restore_game(self, game: str, snapshot: dict[str, Any]) -> Any:
-        if game == "avalon":
-            return AvalonGame.restore(snapshot)
-        if game == "texas_holdem":
-            return TexasHoldemGame.restore(snapshot)
-        raise ValueError(f"unknown game: {game}")
+        return restore_game(game, snapshot)
 
     @staticmethod
     def _write_json(path: Path, payload: Any) -> None:

@@ -2,8 +2,11 @@ import tempfile
 from pathlib import Path
 import unittest
 
+from acrpg.core.bot import _safe_process_error
+from acrpg.core.types import PlayerConfig
 from acrpg.core.types import PlayerView
 from acrpg.workers.codex_cli import CodexCliWorker
+from acrpg.workers.manager import WorkerManager
 
 
 class CodexCliWorkerTests(unittest.TestCase):
@@ -108,6 +111,26 @@ class CodexCliWorkerTests(unittest.TestCase):
         worker.start()
 
         self.assertEqual(worker.status, "ready")
+
+    def test_worker_manager_uses_game_module_prompt(self):
+        manager = WorkerManager(root=Path(tempfile.mkdtemp()))
+        manager.set_game("avalon")
+        player = PlayerConfig(id="P1", name="P1", type="codex-cli", strategy=4)
+
+        worker = manager.get_worker(player, token="tok_x", session_id="sess_x")
+        prompt = worker.build_initial_prompt()
+
+        self.assertIn("Game module: avalon", prompt)
+        self.assertIn("strategies/avalon/level_4.md", prompt)
+
+    def test_codex_error_summary_omits_prompt_body(self):
+        summary = _safe_process_error(
+            "user\nprivate role: merlin\nERROR: usage limit reached\n",
+            "",
+        )
+
+        self.assertEqual(summary, "ERROR: usage limit reached")
+        self.assertNotIn("merlin", summary)
 
 
 if __name__ == "__main__":

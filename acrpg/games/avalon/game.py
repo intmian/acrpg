@@ -5,7 +5,7 @@ import random
 from typing import Any
 
 from acrpg.core.ids import new_request_id
-from acrpg.core.types import EngineResult, Event, PendingState, PlayerConfig, PlayerView
+from acrpg.core.types import EngineResult, Event, PendingState, PlayerConfig, PlayerView, public_player_profile
 
 
 ROLE_CONFIG = {
@@ -208,6 +208,8 @@ class AvalonGame:
     def public_state(self) -> dict[str, Any]:
         return {
             "game": "avalon",
+            "theme": self.config.get("theme", ""),
+            "setting": self.config.get("setting", ""),
             "phase": self.phase,
             "round": self.round,
             "attempt": self.attempt,
@@ -218,7 +220,7 @@ class AvalonGame:
             "max_rejects": 5,
             "current_team": list(self.current_team),
             "leader": self._leader_id() if self.players else None,
-            "players": [{"id": p.id, "name": p.name, "type": p.type} for p in self.players],
+            "players": [public_player_profile(player) for player in self.players],
             "quest_history": copy.deepcopy(self.quest_history),
             "vote_history": copy.deepcopy(self.vote_history),
             "chat_log": copy.deepcopy(self.chat_log),
@@ -505,7 +507,7 @@ class AvalonGame:
         if self._pending_action == "discuss":
             return "Discuss the nominated team."
         if self._pending_action == "vote_team":
-            return f"Vote on team {', '.join(self.current_team)}."
+            return f"Vote on team {', '.join(self._player_name(player_id) for player_id in self.current_team)}."
         if self._pending_action == "quest_card":
             return "Choose a quest card."
         if self._pending_action == "assassinate":
@@ -548,6 +550,12 @@ class AvalonGame:
 
     def _player_ids(self) -> list[str]:
         return [player.id for player in self.players]
+
+    def _player_name(self, player_id: str) -> str:
+        for player in self.players:
+            if player.id == player_id:
+                return player.name
+        return player_id
 
     def _require_player(self, player_id: str) -> None:
         if player_id not in self._player_ids():

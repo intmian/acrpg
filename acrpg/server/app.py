@@ -4,17 +4,23 @@ import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import threading
+import traceback
 from urllib.parse import parse_qs, urlparse
+import uuid
 
 from acrpg.cli.admin import run_smoke
 from acrpg.cli.player import jsonable
 from acrpg.server.event_stream import events_since
+from acrpg.server.roster_generator import generate_roster_with_codex
 from acrpg.server.sessions import SessionStore
 
 
 ROOT = Path(__file__).resolve().parents[2]
 WEB_ROOT = ROOT / "web"
 WEB_DIST = WEB_ROOT / "dist"
+RUN_THREADS: dict[str, threading.Thread] = {}
+RUN_ERRORS: dict[str, str] = {}
+RUN_LOCK = threading.Lock()
 
 
 class LocalAppServer:
@@ -59,28 +65,65 @@ def _handler_factory(session_root: Path, web_root: Path):
             parsed = urlparse(self.path)
             if parsed.path == "/api/smoke":
                 query = parse_qs(parsed.query)
-                game = query["game"][0] if query.get("game") else "avalon"
-                seed = int(query["seed"][0]) if query.get("seed") else None
-                players = int(query["players"][0]) if query.get("players") else 5
-                levels = _parse_levels(query["levels"][0]) if query.get("levels") else None
-                backend = query["backend"][0] if query.get("backend") else "mock"
-                if backend not in {"mock", "codex-cli"}:
-                    self.send_error(400, "backend must be mock or codex-cli")
-                    return
-                model = query["model"][0] if query.get("model") else None
-                thinking = query["thinking"][0] if query.get("thinking") else None
-                self._json(
-                    run_smoke(
-                        session_root,
-                        seed,
-                        player_count=players,
-                        levels=levels,
-                        model=model,
-                        thinking=thinking,
-                        game=game,
-                        backend=backend,
+                try:
+                    options = _parse_run_options(query)
+                    self._json(
+                        run_smoke(
+                            session_root,
+                            **options,
+                        )
                     )
-                )
+                except ValueError as exc:
+                    self._json_error(400, str(exc), code=_request_error_code(exc))
+                except Exception as exc:
+                    print(traceback.format_exc())
+                    self._json_error(500, str(exc), code=exc.__class__.__name__)
+                return
+
+            if parsed.path == "/api/run/start":
+                query = parse_qs(parsed.query)
+                try:
+                    options = _parse_run_options(query)
+                    run_id = options["run_id"] or f"run_{uuid.uuid4().hex[:12]}"
+                    options["run_id"] = run_id
+                    with RUN_LOCK:
+                        active = RUN_THREADS.get(run_id)
+                        if active is not None and active.is_alive():
+                            self._json_error(409, "run is already active", code="run_active")
+                            return
+                        RUN_ERRORS.pop(run_id, None)
+                        thread = threading.Thread(
+                            target=_run_background,
+                            args=(session_root, dict(options)),
+                            daemon=True,
+                            name=f"acrpg-run-{run_id}",
+                        )
+                        RUN_THREADS[run_id] = thread
+                        thread.start()
+                    self._json({"run_id": run_id, "status": "started"})
+                except ValueError as exc:
+                    self._json_error(400, str(exc), code=_request_error_code(exc))
+                return
+
+            if parsed.path == "/api/roster/generate":
+                query = parse_qs(parsed.query)
+                try:
+                    options = _parse_roster_options(query)
+                    self._json(generate_roster_with_codex(session_root, **options))
+                except ValueError as exc:
+                    self._json_error(400, str(exc), code=_request_error_code(exc))
+                except Exception as exc:
+                    print(traceback.format_exc())
+                    self._json_error(500, str(exc), code=exc.__class__.__name__)
+                return
+
+            if parsed.path.startswith("/api/runs/"):
+                run_id = parsed.path.split("/")[3]
+                payload = _run_status(session_root, run_id)
+                if payload is None:
+                    self._json_error(404, "run not found", code="run_not_found")
+                    return
+                self._json(payload)
                 return
 
             if parsed.path.startswith("/api/sessions/") and parsed.path.endswith("/events"):
@@ -105,6 +148,19 @@ def _handler_factory(session_root: Path, web_root: Path):
         def _json(self, payload) -> None:
             self._bytes(json.dumps(jsonable(payload), ensure_ascii=False, indent=2).encode("utf-8"), "application/json; charset=utf-8")
 
+        def _json_error(self, status: int, message: str, code: str = "error") -> None:
+            payload = {"ok": False, "code": code, "error": message}
+            data = json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8")
+            try:
+                self.send_response(status)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Content-Length", str(len(data)))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(data)
+            except BrokenPipeError:
+                return
+
         def _static(self, path: str, root: Path) -> None:
             relative = "index.html" if path in {"", "/"} else path.lstrip("/")
             target = (root / relative).resolve()
@@ -118,12 +174,15 @@ def _handler_factory(session_root: Path, web_root: Path):
             self._bytes(target.read_bytes(), content_type)
 
         def _bytes(self, data: bytes, content_type: str) -> None:
-            self.send_response(200)
-            self.send_header("Content-Type", content_type)
-            self.send_header("Content-Length", str(len(data)))
-            self.send_header("Cache-Control", "no-store")
-            self.end_headers()
-            self.wfile.write(data)
+            try:
+                self.send_response(200)
+                self.send_header("Content-Type", content_type)
+                self.send_header("Content-Length", str(len(data)))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(data)
+            except BrokenPipeError:
+                return
 
     return Handler
 
@@ -140,8 +199,156 @@ def _content_type(path: Path) -> str:
     return "application/octet-stream"
 
 
+def _request_error_code(exc: ValueError) -> str:
+    if str(exc) == "backend must be script-ai or codex-cli":
+        return "invalid_backend"
+    return "invalid_request"
+
+
 def _parse_levels(raw: str) -> list[int]:
     return [int(part.strip()) for part in raw.split(",") if part.strip()]
+
+
+def _parse_run_options(query: dict[str, list[str]]) -> dict:
+    game = _first(query, "game", "avalon")
+    seed_raw = _first(query, "seed")
+    player_count = int(_first(query, "players", "5"))
+    backend = _first(query, "backend", "script-ai")
+    if backend == "mock":
+        backend = "script-ai"
+    if backend not in {"script-ai", "codex-cli"}:
+        raise ValueError("backend must be script-ai or codex-cli")
+    return {
+        "seed": int(seed_raw) if seed_raw not in {None, ""} else None,
+        "player_count": player_count,
+        "levels": _parse_optional_ints(_first(query, "levels")),
+        "model": _first(query, "model") or None,
+        "thinking": _first(query, "thinking") or None,
+        "game": game,
+        "backend": backend,
+        "theme": _first(query, "theme") or None,
+        "setting": _first(query, "setting") or None,
+        "run_id": _first(query, "run_id") or None,
+        "names": _parse_optional_texts(_first(query, "names")),
+        "chaos_values": _parse_optional_ints(_first(query, "chaos")),
+        "styles": _parse_optional_texts(_first(query, "styles")),
+        "personas": _parse_optional_texts(_first(query, "personas")),
+        "talkativeness": _parse_optional_ints(_first(query, "talk")),
+        "fallibility": _parse_optional_ints(_first(query, "fallibility")),
+    }
+
+
+def _parse_roster_options(query: dict[str, list[str]]) -> dict:
+    game = _first(query, "game", "avalon")
+    player_count = int(_first(query, "players", "5"))
+    if player_count < 2 or player_count > 10:
+        raise ValueError("players must be between 2 and 10")
+    return {
+        "game": game,
+        "player_count": player_count,
+        "model": _first(query, "model") or None,
+        "thinking": _first(query, "thinking") or None,
+    }
+
+
+def _first(query: dict[str, list[str]], key: str, default: str | None = None) -> str | None:
+    values = query.get(key)
+    if not values:
+        return default
+    return values[0]
+
+
+def _parse_optional_ints(raw: str | None) -> list[int] | None:
+    if raw is None or not raw.strip():
+        return None
+    return _parse_levels(raw)
+
+
+def _parse_optional_texts(raw: str | None) -> list[str] | None:
+    if raw is None or raw == "":
+        return None
+    return [part.strip() for part in raw.split("|")]
+
+
+def _run_background(session_root: Path, options: dict) -> None:
+    run_id = options["run_id"]
+    try:
+        run_smoke(session_root, **options)
+    except Exception as exc:
+        print(traceback.format_exc())
+        with RUN_LOCK:
+            RUN_ERRORS[run_id] = str(exc)
+    finally:
+        with RUN_LOCK:
+            if RUN_THREADS.get(run_id) is threading.current_thread():
+                RUN_THREADS.pop(run_id, None)
+
+
+def _run_status(session_root: Path, run_id: str):
+    with RUN_LOCK:
+        active = RUN_THREADS.get(run_id)
+        is_active = active is not None and active.is_alive()
+        run_error = RUN_ERRORS.get(run_id)
+
+    store = SessionStore(session_root)
+    for manifest_path in sorted(session_root.glob("*/manifest.json"), key=lambda path: path.stat().st_mtime, reverse=True):
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if manifest.get("config", {}).get("run_id") != run_id:
+            continue
+        session_id = manifest["id"]
+        session_path = session_root / session_id
+        summary_path = session_path / "summary.json"
+        summary = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.exists() else None
+        session = store.load_session(session_id)
+        pending = session.game.pending()
+        public_state = session.game.public_state()
+        status = "complete" if summary else "running"
+        if run_error and not summary:
+            status = "error"
+        return {
+            "run_id": run_id,
+            "session_id": session_id,
+            "game": manifest["game"],
+            "config": manifest.get("config", {}),
+            "status": status,
+            "error": run_error,
+            "players": [jsonable(player) for player in session.players],
+            "public_state": jsonable(public_state),
+            "pending": {
+                "request_id": pending.request_id,
+                "action": pending.action,
+                "waiting_for": list(pending.waiting_for),
+                "collected": list(pending.collected),
+                "parallel": pending.parallel,
+            },
+            "events": [jsonable(event) for event in store.read_events(session)],
+            "observer_log": store.read_observer_log(session),
+            "summary": summary,
+        }
+    if run_error:
+        return {
+            "run_id": run_id,
+            "status": "error",
+            "error": run_error,
+            "events": [],
+            "observer_log": [],
+            "players": [],
+            "public_state": {},
+            "pending": None,
+            "summary": None,
+        }
+    if is_active:
+        return {
+            "run_id": run_id,
+            "status": "starting",
+            "events": [],
+            "observer_log": [],
+            "players": [],
+            "public_state": {},
+            "pending": None,
+            "summary": None,
+        }
+    return None
 
 
 def _web_root() -> Path:

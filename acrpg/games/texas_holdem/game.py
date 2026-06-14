@@ -6,7 +6,7 @@ import random
 from typing import Any
 
 from acrpg.core.ids import new_request_id
-from acrpg.core.types import EngineResult, Event, PendingState, PlayerConfig, PlayerView
+from acrpg.core.types import EngineResult, Event, PendingState, PlayerConfig, PlayerView, public_player_profile
 
 
 RANKS = "23456789TJQKA"
@@ -129,8 +129,10 @@ class TexasHoldemGame:
     def public_state(self) -> dict[str, Any]:
         return {
             "game": "texas_holdem",
+            "theme": self.config.get("theme", ""),
+            "setting": self.config.get("setting", ""),
             "phase": self.phase,
-            "players": [{"id": player.id, "name": player.name, "type": player.type} for player in self.players],
+            "players": [public_player_profile(player) for player in self.players],
             "community": list(self.community if self.phase == "game_over" else []),
             "folded": sorted(self.folded),
             "pot": len(self.players) * 10,

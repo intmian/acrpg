@@ -23,6 +23,8 @@ class Orchestrator:
         seed: int | None = None,
         max_steps: int = 300,
     ) -> dict[str, Any]:
+        if hasattr(self.worker_manager, "set_game"):
+            self.worker_manager.set_game(game)
         session = self.store.create_session(game=game, players=players, config=config, seed=seed)
         gateway = PlayerGateway(self.store)
         decision_count = 0
