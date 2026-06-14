@@ -1,6 +1,18 @@
 # 快照临时文件
 .snapshots/
 
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Runtime sessions and logs
+sessions/
+.game_observations/
+*.log
+
+# Local worktrees
+.worktrees/
+
 # Bridge I/O 文件
 current_task.json
 current_tasks.json
